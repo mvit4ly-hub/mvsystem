@@ -167,15 +167,13 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-apri]'); if (b) open(b.dataset.apri, { arg: b.dataset.arg }); });
 
   /* ---------- schermo intero ----------
-     i browser lo permettono solo dopo un gesto di chi guarda: parte da solo al primo clic o tasto. Chi esce non viene riportato dentro */
-  const FS = document.fullscreenEnabled, dentro = () => !!document.fullscreenElement, smetti = () => { try { sessionStorage.setItem('mvos-finestra', '1'); } catch {} }, smesso = () => { try { return !!sessionStorage.getItem('mvos-finestra'); } catch { return false; } };
+     solo quando chi guarda preme il pulsante, nella barra o in alto a destra nel sito */
+  const FS = document.fullscreenEnabled, dentro = () => !!document.fullscreenElement;
   const entra = async () => { try { await root.requestFullscreen({ navigationUI: 'hide' }); return true; } catch { return false; } };
-  const intero = { possibile: FS, get auto() { return store.get('intero', true); }, set auto(v) { store.set('intero', v); }, scambia() { if (dentro()) { smetti(); document.exitFullscreen().catch(() => {}); } else entra(); } };
+  const intero = { possibile: FS, scambia() { if (dentro()) { document.exitFullscreen().catch(() => {}); } else entra(); } };
   if (FS) {
     const b = $('intero'), segna = (...x) => (x.length ? x : [b, ...document.querySelectorAll('.tasto-intero')]).forEach(b => { const d = dentro(); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg>`; b.title = d ? 'Esci dallo schermo intero' : 'Schermo intero'; b.setAttribute('aria-label', b.title); }); intero.segna = segna; b.hidden = false; segna(); b.onclick = () => { hideAll(); intero.scambia(); };
-    let era = false; document.addEventListener('fullscreenchange', () => { const d = dentro(); if (era && !d) smetti(); era = d; segna(); });
-    const via = () => { removeEventListener('click', primo); removeEventListener('keyup', primo); }, primo = async e => { if (!intero.auto || smesso() || dentro() || (innerHeight >= screen.height - 2 && innerWidth >= screen.width - 2)) return via(); if (!e.isTrusted || e.key === 'Escape' || e.target.closest?.('#intero,.tasto-intero,a[href],input[type=file]') || !(navigator.userActivation?.isActive ?? true)) return; if (await entra()) via(); };
-    addEventListener('click', primo); addEventListener('keyup', primo);
+    document.addEventListener('fullscreenchange', () => segna());
   }
 
   /* ---------- sfondo ---------- */
