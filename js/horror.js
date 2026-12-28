@@ -5,14 +5,14 @@
   const FANTASMA = '<path d="M5 20V11a7 7 0 0114 0v9l-2.300-2-2.300 2-2.400-2-2.400 2-2.300-2z"/><path d="M9.500 11v.8M14.500 11v.8"/>';
   // punto d'impatto nell'immagine, grandezza (parte dell'altezza), giri in volo, durata del volo, crepa, suono, sangue
   const ARMI = {
-    ascia: { p: [.29, .36], k: .62, giri: 1.25, ms: 300, crepa: .36, suono: 'tonfo', vel: .85, sangue: 1.15 },
-    coltello: { p: [.35, .365], k: .46, giri: 1, ms: 210, crepa: .2, suono: 'lamina', vel: 1.15, sangue: .8 },
-    lama: { p: [.375, .48], k: .5, giri: 2.5, ms: 280, crepa: .34, suono: 'sega', vel: 1, sangue: 1.2 },
-    mannaia: { p: [.31, .37], k: .5, giri: 1.25, ms: 270, crepa: .34, suono: 'tonfo', vel: 1.05, sangue: 1.15 },
-    piccone: { p: [.348, .416], k: .7, giri: 1, ms: 330, crepa: .38, suono: 'tonfo', vel: .72, sangue: 1.1 },
-    falcetto: { p: [.195, .165], k: .54, giri: 1.5, ms: 270, crepa: .22, suono: 'lamina', vel: .75, sangue: .85 },
-    forbici: { p: [.285, .665], k: .42, giri: 1.25, ms: 220, crepa: .2, suono: 'lamina', vel: 1.35, sangue: .75 },
-    cacciavite: { p: [.7, .31], k: .4, giri: 1.5, ms: 230, crepa: .17, suono: 'lamina', vel: .9, sangue: .65 }
+    ascia: { p: [.29, .36], corpo: [[.24,.2],[.82,.95]], r: 0.1, k: 0.55, giri: 1.25, ms: 300, crepa: .36, suono: 'tonfo', vel: .85, sangue: 1.15 },
+    coltello: { p: [.35, .365], corpo: [[.35,.365],[.86,.82]], r: 0.12, k: 0.42, giri: 1, ms: 210, crepa: .2, suono: 'lamina', vel: 1.15, sangue: .8 },
+    lama: { p: [.375, .48], corpo: [[.42,.3],[.56,.5],[.45,.75]], r: 0.27, k: 0.44, giri: 2.5, ms: 280, crepa: .34, suono: 'sega', vel: 1, sangue: 1.2 },
+    mannaia: { p: [.31, .37], corpo: [[.24,.2],[.4,.5],[.89,.74]], r: 0.13, k: 0.45, giri: 1.25, ms: 270, crepa: .34, suono: 'tonfo', vel: 1.05, sangue: 1.15 },
+    piccone: { p: [.348, .416], corpo: [[.35,.42],[.5,.22],[.84,.1],[.5,.22],[.86,.88]], r: 0.09, k: 0.6, giri: 1, ms: 330, crepa: .38, suono: 'tonfo', vel: .72, sangue: 1.1 },
+    falcetto: { p: [.195, .165], corpo: [[.2,.14],[.4,.05],[.53,.25],[.89,.73]], r: 0.1, k: 0.48, giri: 1.5, ms: 270, crepa: .22, suono: 'lamina', vel: .75, sangue: .85 },
+    forbici: { p: [.285, .665], corpo: [[.285,.665],[.5,.5],[.62,.17],[.86,.44]], r: 0.13, k: 0.38, giri: 1.25, ms: 220, crepa: .2, suono: 'lamina', vel: 1.35, sangue: .75 },
+    cacciavite: { p: [.7, .31], corpo: [[.7,.31],[.07,.86]], r: 0.13, k: 0.38, giri: 1.5, ms: 230, crepa: .17, suono: 'lamina', vel: .9, sangue: .65 }
   };
 
   /* ---------- suoni ---------- */
@@ -80,23 +80,26 @@
     b.addEventListener('pointerdown', e => { if (visibile() && !calmo.matches && !e.button) sg.schizzo(...punto(e), .36); }); // ogni clic, uno schizzo
     const scossa = f => { b.style.setProperty('--sc', f); b.classList.remove('hr-scossa'); void b.offsetWidth; b.classList.add('hr-scossa'); };
     const togli = o => { if (!piantati.delete(o)) return; clearTimeout(o.tempo); const H = b.clientHeight; o.ombra.animate({ opacity: 0 }, { duration: 160, fill: 'forwards' }); o.cosa.animate([{ transform: `rotate(${o.rot}deg)` }, { transform: `translateY(${H * .02}px) rotate(${o.rot + o.gira * .12}deg)`, offset: .18 }, { transform: `translateY(${H * 1.25}px) rotate(${o.rot + o.gira}deg)` }], { duration: 760, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }); o.el.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: 1700, fill: 'forwards' }).finished.then(() => o.el.remove(), () => o.el.remove()); suona('cade', .16, { dove: o.x * 1.4 - .7, tra: .55 }); };
-    function pianta(nome, A, x, y) { // mette l'oggetto con l'ombra; il punto d'impatto resta fermo qualunque sia l'angolo
-      const L = b.clientHeight * A.k, e = el('div', 'hr-colpo'), pos = `width:${L}px;height:${L}px;left:${-A.p[0] * L}px;top:${-A.p[1] * L}px;transform-origin:${A.p[0] * 100}% ${A.p[1] * 100}%`, rot = caso(-22, 22), fa = s => { const i = new Image(); i.src = `img/h/${nome}${s}.webp`; i.alt = ''; i.style.cssText = `${pos};transform:rotate(${rot}deg)`; return i; }; e.style.cssText = `left:${x * 100}%;top:${y * 100}%`; const o = { el: e, ombra: fa('-o'), cosa: fa(''), rot, x, y, gira: caso(30, 80) * scegli([-1, 1]) }; o.ombra.style.opacity = 0; e.append(o.ombra, o.cosa); vetro.append(e); piantati.add(o); return o;
+    function pianta(nome, A, x, y, rot) { // mette l'oggetto con l'ombra; il punto d'impatto resta fermo qualunque sia l'angolo
+      const L = b.clientHeight * A.k, e = el('div', 'hr-colpo'), pos = `width:${L}px;height:${L}px;left:${-A.p[0] * L}px;top:${-A.p[1] * L}px;transform-origin:${A.p[0] * 100}% ${A.p[1] * 100}%`, fa = s => { const i = new Image(); i.src = `img/h/${nome}${s}.webp`; i.alt = ''; i.style.cssText = `${pos};transform:rotate(${rot}deg)`; return i; }; e.style.cssText = `left:${x * 100}%;top:${y * 100}%`; const o = { el: e, ombra: fa('-o'), cosa: fa(''), rot, x, y, punti: sagoma(A, x, y, rot), r: A.r * A.k, gira: caso(30, 80) * scegli([-1, 1]) }; o.ombra.style.opacity = 0; e.append(o.ombra, o.cosa); vetro.append(e); piantati.add(o); return o;
     }
     function rompi(o, A) { const L = Math.round(b.clientHeight * A.crepa * caso(.9, 1.15)), c = crepa(L); c.style.cssText = `left:${-L / 2}px;top:${-L / 2}px`; o.el.prepend(c); o.ombra.style.opacity = 1; o.tempo = setTimeout(() => togli(o), caso(16000, 23000)); }
-    const libero = () => { let m = null, d = -1; for (let i = 0; i < 10; i++) { const p = [caso(.46, .9), caso(.18, .74)], q = Math.min(9, ...[...piantati].map(o => Math.hypot((o.x - p[0]) * 1.7, o.y - p[1]))); if (q > d) { d = q; m = p; } } return m; }; // dove c'e' posto
-    async function lancia(nome, x, y) {
-      if (x === undefined) [x, y] = libero();
-      const A = ARMI[nome]; if (!A || !visibile()) return; const o = pianta(nome, A, x, y), H = b.clientHeight, da = x < .5 ? 1 : -1; suona('fischio', .3, { dove: da * -.6, vel: 260 / A.ms * .8 });
+    // la sagoma dell'oggetto sullo schermo: una fila di punti lungo il corpo, misurati in altezze della finestra
+    const sagoma = (A, x, y, rot) => { const a = rot * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), q = A.corpo.map(([u, v]) => { const X = (u - A.p[0]) * A.k, Y = (v - A.p[1]) * A.k; return [x * b.clientWidth / b.clientHeight + X * c - Y * n, y + X * n + Y * c]; }), l = []; for (let i = 1; i < q.length; i++) for (let k = 0; k <= 8; k++) l.push([q[i - 1][0] + (q[i][0] - q[i - 1][0]) * k / 8, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * k / 8]); return l; };
+    const LONTANO = .05; // spazio minimo tra due oggetti
+    const libero = nome => { const A = ARMI[nome], W = b.clientWidth / b.clientHeight, altri = [...piantati], buoni = []; for (let i = 0; i < 400 && buoni.length < 6; i++) { const x = caso(.45, .95), y = caso(.13, .85), rot = caso(-40, 40), P = sagoma(A, x, y, rot), R = A.r * A.k; if (P.some(([X, Y]) => X < W * .45 || X > W - .03 || Y < .08 || Y > 1.02)) continue; const d = Math.min(9, ...altri.map(o => { let m = 9; for (const [X, Y] of P) for (const [U, V] of o.punti) m = Math.min(m, Math.hypot(X - U, Y - V)); return m - R - o.r; })); if (d >= LONTANO) buoni.push({ x, y, rot }); } return buoni.length ? scegli(buoni) : null; };
+    async function lancia(nome, x, y, rot = caso(-22, 22)) {
+
+      const A = ARMI[nome]; if (!A || !visibile()) return; const o = pianta(nome, A, x, y, rot), H = b.clientHeight, da = x < .5 ? 1 : -1; suona('fischio', .3, { dove: da * -.6, vel: 260 / A.ms * .8 });
       await o.cosa.animate([{ transform: `translate(${-da * H * .5}px,${H * .42}px) scale(4.2) rotate(${o.rot - A.giri * 360}deg)`, opacity: 0, filter: 'blur(9px) brightness(.5)' }, { opacity: 1, offset: .25 }, { transform: `translate(0,0) scale(1) rotate(${o.rot}deg)`, opacity: 1, filter: 'blur(1.5px) brightness(1)' }], { duration: A.ms, easing: 'cubic-bezier(.35,.1,.75,.7)' }).finished.catch(() => {}); if (!visibile() || !piantati.has(o)) { o.el.remove(); return; }
       suona(A.suono, .62, { dove: x * 1.4 - .7, vel: A.vel }); rompi(o, A); scossa(Math.min(1.25, A.sangue)); const v = nome === 'forbici' || nome === 'coltello' ? 5 : 3; [o.cosa, o.ombra].forEach(i => i.animate([1, -.75, .5, -.32, .2, -.1, 0].map(k => ({ transform: `rotate(${o.rot + k * v}deg)` })), { duration: 460 })); sg.schizzo(x, y, A.sangue); if (Math.random() < .5) setTimeout(() => visibile() && piantati.has(o) && sg.schizzo(x, y, A.sangue * .5, Math.PI / 2 + caso(-.8, .8)), caso(500, 1100));
     }
-    const colpisci = () => { if (!visibile() || piantati.size > 3) return; if (!mazzo.length) mazzo = Object.keys(ARMI).sort(() => Math.random() - .5); lancia(mazzo.pop()); };
-    const programma = ms => { clearTimeout(t); if (on && !gone && !calmo.matches) t = setTimeout(() => { colpisci(); programma(caso(5000, 11000)); }, ms); };
+    const colpisci = () => { if (!visibile() || piantati.size > 3) return false; if (!mazzo.length) mazzo = Object.keys(ARMI).sort(() => Math.random() - .5); for (let i = mazzo.length - 1; i >= 0; i--) { const n = mazzo[i], q = libero(n); if (q) { mazzo.splice(i, 1); lancia(n, q.x, q.y, q.rot); return true; } } return false; }; // se nessuno ci sta senza toccare gli altri, si aspetta che si liberi un posto
+    const programma = ms => { clearTimeout(t); if (on && !gone && !calmo.matches) t = setTimeout(() => { programma(colpisci() ? caso(5000, 11000) : 2500); }, ms); };
     const pagina = i => { pag = i; if (on) programma(i ? caso(1300, 3200) : 5000); };
     function luce() { clearTimeout(tLuce); if (!on || gone) return; if (visibile() && !calmo.matches) { if (performance.now() - mosso > 3500) { const n = performance.now() / 1000; torcia(66 + Math.sin(n * .5) * 13, 48 + Math.sin(n * .83) * 15); } if (Math.random() < .035) { b.style.setProperty('--luce', caso(.45, .8).toFixed(2)); lato = 3; } else if (lato && !--lato) b.style.setProperty('--luce', 1); } tLuce = setTimeout(luce, 110); }
     const metti = v => { on = v; w.el.classList.toggle('horror', v); btn.setAttribute('aria-pressed', v); btn.title = v ? 'Spegni il tema horror' : 'Accendi il tema horror'; btn.setAttribute('aria-label', btn.title); clearTimeout(t); clearTimeout(tLuce); if (v) { carica(); velo.style.setProperty('--grana', `url(${fuGrana()})`); b.append(velo); sez[0].querySelector('.cont .fai')?.after(nota); torcia(mx, my); luce(); if (pag >= 0) programma(2500); } else { drone?.fine(); drone = null; sg.fine(); piantati.forEach(o => clearTimeout(o.tempo)); piantati.clear(); vetro.replaceChildren(); velo.remove(); nota.remove(); } };
-    btn.onclick = () => { store.set('horror', !on); metti(!on); }; metti(MVOS.horror.acceso); MVOS.horror.prova = (n, ...a) => { lancia(n, ...a); }; MVOS.horror.ferma = () => clearTimeout(t);
+    btn.onclick = () => { store.set('horror', !on); metti(!on); }; metti(MVOS.horror.acceso); MVOS.horror.prova = (n, ...a) => { lancia(n, ...a); }; MVOS.horror.colpisci = colpisci; MVOS.horror.ferma = () => clearTimeout(t);
     return { pagina, fine() { gone = true; clearTimeout(t); clearTimeout(tLuce); piantati.forEach(o => clearTimeout(o.tempo)); sg.fine(); drone?.fine(); drone = null; } };
   } };
 }
