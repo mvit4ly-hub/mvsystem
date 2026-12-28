@@ -318,3 +318,4 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 /* dj console: ogni zona si ridisegna per conto suo */
 .dj .jog,.dj .onde,.dj .vu,.dj .pano,.dj .tmp,.dj .libreria{contain:layout paint}.dj .disco{backface-visibility:hidden}
 .lt{display:inline-block}
+.sito h1.tilt{position:relative}.tilt>.segno-h,.tilt>span:nth-child(2){visibility:hidden}.tl,.tl-s,.tl-c{position:absolute;inset:0;display:flex;align-items:center;gap:inherit;pointer-events:none}.tl-c>span:last-child{color:#fff}.tl .segno-h{animation:none!important}.tl .segno-h svg{filter:none}.ro>span:last-child{color:#ff1f56}.ro .segno-h path{fill:#ff1f56!important;stroke:#ff1f56}.ci>span:last-child{color:#19e3ff}.ci .segno-h path{fill:#19e3ff!important;stroke:#19e3ff}.tl>i{position:absolute;opacity:0}
