@@ -73,7 +73,7 @@
   }
   const top = () => [...wins.values()].filter(w => !w.min).sort((a, b) => b.z - a.z)[0] || null;
   function minimize(w, on) { w.min = on; w.el.hidden = on; w.tab.classList.toggle('giu', on); on ? w.sleep?.() : w.onsize?.(); focus(on ? top() : w); save(); }
-  function close(id) { const w = wins.get(id); if (!w) return; w.done?.(); w.el.remove(); w.tab.remove(); wins.delete(id); const t = top(); focus(t); (t ? t.el : node[id] || $('avvio')).focus?.({ preventScroll: true }); save(); }
+  function close(id) { const w = wins.get(id); if (!w) return; if (w.app.addio && !w.addio && !w.min && MVOS.riavvio && navigator.userActivation?.isActive) { w.addio = true; MVOS.riavvio(w.el, () => close(id)); return; } if (w.addio === true) w.addio = 1; w.done?.(); w.el.remove(); w.tab.remove(); wins.delete(id); const t = top(); focus(t); (t ? t.el : node[id] || $('avvio')).focus?.({ preventScroll: true }); save(); }
   const save = () => { try { sessionStorage.setItem('mvos-finestre', JSON.stringify([...wins.values()].sort((a, b) => a.z - b.z).map(w => [w.app.id, w.mode ? w.free : w.box, w.mode, w.min]))); } catch {} };
 
   function open(id, opt = {}) {
