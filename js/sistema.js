@@ -84,11 +84,12 @@
     const tab = el('button', 'scheda', ICONE[app.icona] + '<span></span>'); tab.lastChild.textContent = app.nome; tab.title = app.nome;
     w = { app, el: e, tab, body, big: bMax, z: ++z, mode: null, min: false, avvio: !!opt.avvio }; wins.set(id, w); area.append(e); $('aperte').append(tab);
     const ww = app.w || 640, hh = app.h || 480, n = count++ % 6; setBox(w, fit(opt.box || { w: ww, h: hh, x: clamp((W() - ww) / 2 + 60 + n * 28 - 56, 0, W() - Math.min(ww, W())), y: clamp((H() - hh) / 2 - 30 + n * 26 - 40, 0, H() - Math.min(hh, H())) }));
+    const fisso = w.avvio && app.copre; if (fisso) bMin.hidden = bMax.hidden = true; // il sito che si apre da solo resta a tutto schermo: si puo' solo chiudere
     bMin.onclick = () => minimize(w, true); bMax.onclick = () => mode(w, w.mode === 'max' ? null : 'max'); bClose.onclick = () => close(id); tab.onclick = () => active === w && !w.min ? minimize(w, true) : w.min ? minimize(w, false) : focus(w);
     e.addEventListener('pointerdown', () => { hideAll(); if (active !== w) focus(w); }, true);
-    bar.addEventListener('dblclick', ev => { if (!ev.target.closest('button')) mode(w, w.mode === 'max' ? null : 'max'); });
+    bar.addEventListener('dblclick', ev => { if (!fisso && !ev.target.closest('button')) mode(w, w.mode === 'max' ? null : 'max'); });
     bar.addEventListener('pointerdown', ev => {
-      if (ev.target.closest('button')) return; let s = { ...w.box }, snap = null;
+      if (fisso || ev.target.closest('button')) return; let s = { ...w.box }, snap = null;
       drag(ev, (dx, dy, m) => {
         if (w.mode) { const f = w.free, k = (ev.clientX - w.box.x) / w.box.w; mode(w, null); s = { ...f, x: ev.clientX - f.w * k, y: 0 }; }
         setBox(w, { ...s, x: clamp(s.x + dx, 60 - s.w, W() - 60), y: clamp(s.y + dy, 0, H() - 40) });
