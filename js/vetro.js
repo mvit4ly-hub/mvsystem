@@ -38,8 +38,8 @@
     get acceso() { try { return localStorage.getItem(CHIAVE) !== 'no'; } catch { return true; } },
     set acceso(v) { try { localStorage.setItem(CHIAVE, v ? 'si' : 'no'); } catch { /* resta com'e' */ } },
     // durante il clic: cosi' il browser lascia passare l'audio
-    sveglia() { if (!this.acceso || calmo.matches) return; clearTimeout(timer); try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); prepara(); } catch { ctx = null; } },
-    parti(x) { if (!ctx || !this.acceso || calmo.matches) return; try { componi(ctx, ctx.currentTime + .01, x); timer = setTimeout(() => { ctx.close(); ctx = null; }, 5000); } catch (e) { console.warn('suono', e); } },
+    sveglia() { if (!this.acceso || calmo.matches || MVOS.suoni?.acceso === false) return; clearTimeout(timer); try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); prepara(); } catch { ctx = null; } },
+    parti(x) { if (!ctx || !this.acceso || calmo.matches || MVOS.suoni?.acceso === false) return; try { componi(ctx, ctx.currentTime + .01, x); timer = setTimeout(() => { ctx.close(); ctx = null; }, 5000); } catch (e) { console.warn('suono', e); } },
     componi
   };
 }

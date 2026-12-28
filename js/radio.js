@@ -6,7 +6,7 @@
   const PRIVATO = /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.ts\.net\/?$/i; let privata = false; try { const u = new URL(location.href), r = u.searchParams.get('radio'); if (r !== null) { store.set('radio-prova', PRIVATO.test(r) ? r : ''); u.searchParams.delete('radio'); history.replaceState(history.state, '', u); } } catch { /* indirizzo non leggibile */ }
   { const r = store.get('radio-prova', ''); if (r && PRIVATO.test(r)) { C.server = r; privata = true; } }
   const SERVER = /^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(C.server || '') ? C.server.replace(/\/+$/, '') : '';
-  const SEL = [['dj-notte-blu', 'Notte blu', 109.21], ['dj-giallo-acido', 'Giallo acido', 104.35], ['techno-trance', 'Prova di stile', 34.03]].map(([f, titolo, durata]) => ({ titolo, artista: 'MV System', durata, url: `audio/${f}.mp3` })), TOT = SEL.reduce((s, b) => s + b.durata, 0);
+  const SEL = [['alba-digitale', 'Alba digitale', 184.92], ['orbita', 'Orbita', 182.33], ['ultima-luce', 'Ultima luce', 185.86], ['dj-notte-blu', 'Notte blu', 109.21], ['dj-giallo-acido', 'Giallo acido', 104.35], ['techno-trance', 'Prova di stile', 34.03]].map(([f, titolo, durata]) => ({ titolo, artista: 'MV System', durata, url: `audio/${f}.mp3` })), TOT = SEL.reduce((s, b) => s + b.durata, 0);
   const calmo = matchMedia('(prefers-reduced-motion: reduce)'), STILI = MVOS.visual, ID = Object.keys(STILI);
   let a = null, ctx, an, vol, spettro, acceso = false, fonte = '', info = null, preso = 0, giro = 0, tChiedi = 0, tRiprova = 0, tFermo = 0, errore = '', volume = store.get('radio-vol', .75), stile = store.get('radio-stile', 'arcobaleno'), finestra = null, raf = 0, ultimo = 0, vele = 0;
   if (stile !== 'spento' && !STILI[stile]) stile = 'arcobaleno';
