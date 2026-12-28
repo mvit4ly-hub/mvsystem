@@ -311,7 +311,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 .telefono.stretto{grid-template-columns:1fr!important}.telefono.stretto .tf-info{display:none}
 .tasti .tasto-suono svg{width:21px;height:21px;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* tema horror della finestra Info */
-.tasti .tasto-horror svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tasti .tasto-horror[aria-pressed=true]{color:#ff5a4d}
+.tasti .tasto-horror{width:auto;padding:0 14px;font-size:14px;font-weight:560;letter-spacing:.03em;white-space:nowrap}.tasti .tasto-horror[aria-pressed=true]{color:#ff6a5e}
 .hr-fondo,.hr-velo{position:absolute;inset:0;pointer-events:none;overflow:hidden}.finestra:not(.horror) .hr-fondo{display:none}
 .hr-buio{position:absolute;inset:0;opacity:var(--luce,1);background:radial-gradient(330px 330px at var(--mx,68%) var(--my,46%),#1a030400 0%,#0a020359 45%,#050102eb 100%)}
 .hr-velo{z-index:7}.hr-velo>i{position:absolute;inset:-90px;background:var(--grana);opacity:.075;mix-blend-mode:screen;animation:hr-grana .9s steps(1) infinite}@keyframes hr-grana{0%{transform:none}17%{transform:translate(-50px,30px)}34%{transform:translate(40px,-60px)}51%{transform:translate(-20px,-40px)}68%{transform:translate(70px,50px)}85%{transform:translate(-70px,10px)}}

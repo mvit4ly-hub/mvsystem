@@ -1,8 +1,7 @@
 // Tema horror del sito: buio, torcia al posto del mouse, armi e attrezzi che si piantano nello schermo, sangue liquido che schizza e cola.
-// Oggetti modellati per questo sito, suoni calcolati dal browser. Il fantasmino nella barra del titolo spegne tutto. Con "riduci movimento" resta solo l'atmosfera.
+// Oggetti modellati per questo sito, suoni calcolati dal browser. Il pulsante Horror Concept nella barra del titolo spegne tutto. Con "riduci movimento" resta solo l'atmosfera.
 {
   const { el, store } = MVOS, calmo = matchMedia('(prefers-reduced-motion: reduce)'), caso = (a, b) => a + Math.random() * (b - a), scegli = l => l[Math.random() * l.length | 0], aspetta = ms => new Promise(r => setTimeout(r, ms));
-  const FANTASMA = '<path d="M5 20V11a7 7 0 0114 0v9l-2.300-2-2.300 2-2.400-2-2.400 2-2.300-2z"/><path d="M9.500 11v.8M14.500 11v.8"/>';
   // punto d'impatto nell'immagine, grandezza (parte dell'altezza), giri in volo, durata del volo, crepa, suono, sangue
   const ARMI = {
     ascia: { p: [.29, .36], corpo: [[.24,.2],[.82,.95]], r: 0.1, k: 0.55, giri: 1.25, ms: 300, crepa: .36, suono: 'tonfo', vel: .85, sangue: 1.15 },
@@ -72,8 +71,8 @@
   let caricate = false; const carica = () => { if (caricate) return; caricate = true; Object.keys(ARMI).forEach(n => ['', '-o'].forEach(s => { const i = new Image(); i.src = `img/h/${n}${s}.webp`; i.decode?.().catch(() => {}); })); };
   MVOS.horror = { get acceso() { return store.get('horror', true); }, monta(b, w, sez) {
     let on = false, gone = false, pag = -1, t = 0, tLuce = 0, drone = null, mx = 68, my = 46, mosso = 0, lato = 0, mazzo = []; const piantati = new Set();
-    const btn = el('button', 'tasto-horror', `<svg viewBox="0 0 24 24" aria-hidden="true">${FANTASMA}</svg>`), velo = el('div', 'hr-velo', '<i></i><canvas class="hr-sangue"></canvas><div class="hr-vetro"></div>'), vetro = velo.querySelector('.hr-vetro'), sg = sangue(velo.querySelector('.hr-sangue')); velo.setAttribute('aria-hidden', 'true'); w.el.querySelector('.tasti').prepend(btn);
-    const visibile = () => on && !gone && !w.min && !w.el.hidden && !document.hidden && !document.querySelector('.riavvio'), nota = el('div', 'hr-nota'); nota.textContent = 'Attenzione: tema horror, con sangue, colpi improvvisi e suoni forti. Il fantasma in alto a destra lo spegne.';
+    const btn = el('button', 'tasto-horror', 'Horror Concept'), velo = el('div', 'hr-velo', '<i></i><canvas class="hr-sangue"></canvas><div class="hr-vetro"></div>'), vetro = velo.querySelector('.hr-vetro'), sg = sangue(velo.querySelector('.hr-sangue')); velo.setAttribute('aria-hidden', 'true'); w.el.querySelector('.tasti').prepend(btn);
+    const visibile = () => on && !gone && !w.min && !w.el.hidden && !document.hidden && !document.querySelector('.riavvio'), nota = el('div', 'hr-nota'); nota.textContent = 'Attenzione: tema horror, con sangue, colpi improvvisi e suoni forti. Per spegnerlo premi “Horror Concept” in alto a destra.';
     sez.forEach(s => { const f = el('div', 'hr-fondo', '<div class="hr-buio"></div>'); f.setAttribute('aria-hidden', 'true'); s.querySelector('.cont')?.before(f); });
     const torcia = (x, y) => { b.style.setProperty('--mx', x.toFixed(1) + '%'); b.style.setProperty('--my', y.toFixed(1) + '%'); }, punto = e => { const r = b.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
     b.addEventListener('pointermove', e => { if (!on) return; [mx, my] = punto(e).map(v => v * 100); mosso = performance.now(); torcia(mx, my); drone ||= ronzio(); });
@@ -98,7 +97,7 @@
     const programma = ms => { clearTimeout(t); if (on && !gone && !calmo.matches) t = setTimeout(() => { programma(colpisci() ? caso(5000, 11000) : 2500); }, ms); };
     const pagina = i => { pag = i; if (on) programma(i ? caso(1300, 3200) : 5000); };
     function luce() { clearTimeout(tLuce); if (!on || gone) return; if (visibile() && !calmo.matches) { if (performance.now() - mosso > 3500) { const n = performance.now() / 1000; torcia(66 + Math.sin(n * .5) * 13, 48 + Math.sin(n * .83) * 15); } if (Math.random() < .035) { b.style.setProperty('--luce', caso(.45, .8).toFixed(2)); lato = 3; } else if (lato && !--lato) b.style.setProperty('--luce', 1); } tLuce = setTimeout(luce, 110); }
-    const metti = v => { on = v; w.el.classList.toggle('horror', v); btn.setAttribute('aria-pressed', v); btn.title = v ? 'Spegni il tema horror' : 'Accendi il tema horror'; btn.setAttribute('aria-label', btn.title); clearTimeout(t); clearTimeout(tLuce); if (v) { carica(); velo.style.setProperty('--grana', `url(${fuGrana()})`); b.append(velo); sez[0].querySelector('.cont .fai')?.after(nota); torcia(mx, my); luce(); if (pag >= 0) programma(2500); } else { drone?.fine(); drone = null; sg.fine(); piantati.forEach(o => clearTimeout(o.tempo)); piantati.clear(); vetro.replaceChildren(); velo.remove(); nota.remove(); } };
+    const metti = v => { on = v; w.el.classList.toggle('horror', v); btn.setAttribute('aria-pressed', v); btn.title = v ? 'Spegni il tema horror' : 'Accendi il tema horror';  clearTimeout(t); clearTimeout(tLuce); if (v) { carica(); velo.style.setProperty('--grana', `url(${fuGrana()})`); b.append(velo); sez[0].querySelector('.cont .fai')?.after(nota); torcia(mx, my); luce(); if (pag >= 0) programma(2500); } else { drone?.fine(); drone = null; sg.fine(); piantati.forEach(o => clearTimeout(o.tempo)); piantati.clear(); vetro.replaceChildren(); velo.remove(); nota.remove(); } };
     btn.onclick = () => { store.set('horror', !on); metti(!on); }; metti(MVOS.horror.acceso); MVOS.horror.prova = (n, ...a) => { lancia(n, ...a); }; MVOS.horror.colpisci = colpisci; MVOS.horror.ferma = () => clearTimeout(t);
     return { pagina, fine() { gone = true; clearTimeout(t); clearTimeout(tLuce); piantati.forEach(o => clearTimeout(o.tempo)); sg.fine(); drone?.fine(); drone = null; } };
   } };
