@@ -319,3 +319,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 .dj .jog,.dj .onde,.dj .vu,.dj .pano,.dj .tmp,.dj .libreria{contain:layout paint}.dj .disco{backface-visibility:hidden}
 /* titoli in tilt */
 .sito .tilt{position:relative;-webkit-text-fill-color:transparent}.tilt>.segno-h{visibility:hidden}.tl,.tl-s,.tl-c{position:absolute;inset:0;box-sizing:border-box;display:inherit;align-items:inherit;gap:inherit;padding:inherit;pointer-events:none}.tl-c{-webkit-text-fill-color:#fff}.tl-c.ro{-webkit-text-fill-color:#ff1f56}.tl-c.ci{-webkit-text-fill-color:#19e3ff}.tl .segno-h{animation:none!important}.tl .segno-h svg{filter:none}.ro .segno-h path{fill:#ff1f56!important;stroke:#ff1f56}.ci .segno-h path{fill:#19e3ff!important;stroke:#19e3ff}.tl>i{position:absolute;opacity:0}
+/* il sito copre tutto: sotto il sistema non si vede mai, nemmeno mentre si apre o cambia misura */
+.copre:has(.finestra.subito) #scrivania{visibility:hidden}.finestra.subito{animation:none}

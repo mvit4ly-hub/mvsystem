@@ -86,7 +86,7 @@
     const tab = el('button', 'scheda', ICONE[app.icona] + '<span></span>'); tab.lastChild.textContent = app.nome; tab.title = app.nome;
     w = { app, el: e, tab, body, big: bMax, z: ++z, mode: null, min: false, avvio: !!opt.avvio, scriv: opt.scriv || qui }; wins.set(id, w); area.append(e); $('aperte').append(tab);
     const ww = app.w || 640, hh = app.h || 480, n = count++ % 6; setBox(w, fit(opt.box || { w: ww, h: hh, x: clamp((W() - ww) / 2 + 60 + n * 28 - 56, 0, W() - Math.min(ww, W())), y: clamp((H() - hh) / 2 - 30 + n * 26 - 40, 0, H() - Math.min(hh, H())) }));
-    const fisso = w.avvio && app.copre; if (fisso) bMin.hidden = bMax.hidden = true; // il sito che si apre da solo resta a tutto schermo: si puo' solo chiudere
+    const fisso = w.avvio && app.copre; if (fisso) e.classList.add('subito'); if (fisso) bMin.hidden = bMax.hidden = true; // il sito che si apre da solo resta a tutto schermo: si puo' solo chiudere
     bMin.onclick = () => minimize(w, true); bMax.onclick = () => mode(w, w.mode === 'max' ? null : 'max'); bClose.onclick = () => close(id); tab.oncontextmenu = ev => { ev.preventDefault(); hideAll(); contesto([...scrivanie.filter(d => d !== w.scriv).map(d => ['Sposta in ' + d.nome, () => sposta(w, d)]), ...(scrivanie.length < MASSIMO ? [['Sposta in un nuovo desktop', () => sposta(w, nuova())]] : []), ['Chiudi', () => close(id)]], ev); }; tab.onclick = () => active === w && !w.min ? minimize(w, true) : w.min ? minimize(w, false) : focus(w);
     e.addEventListener('pointerdown', () => { hideAll(); if (active !== w) focus(w); }, true);
     bar.addEventListener('dblclick', ev => { if (!fisso && !ev.target.closest('button')) mode(w, w.mode === 'max' ? null : 'max'); });
@@ -187,6 +187,6 @@
   addEventListener('hashchange', fromHash);
   window.MVOS = {
     app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, sfondo: wall, intero, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
-    avvia() { MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} try { const n = JSON.parse(sessionStorage.getItem('mvos-desktop')); if (Array.isArray(n)) n.slice(0, MASSIMO).forEach((t, i) => i ? scrivanie.push({ nome: String(t) }) : (scrivanie[0].nome = String(t))); } catch {} segnaQui(); old.filter(o => apps.has(o[0]) && o[0] !== 'chi').forEach(([id, box, m, min, d]) => open(id, { box, mode: m, min, quiet: true, scriv: scrivanie[d] })); if (!fromHash()) open('chi', { avvio: true }); root.classList.add('pronto'); }
+    avvia() { MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} try { const n = JSON.parse(sessionStorage.getItem('mvos-desktop')); if (Array.isArray(n)) n.slice(0, MASSIMO).forEach((t, i) => i ? scrivanie.push({ nome: String(t) }) : (scrivanie[0].nome = String(t))); } catch {} segnaQui(); old.filter(o => apps.has(o[0]) && o[0] !== 'chi').forEach(([id, box, m, min, d]) => open(id, { box, mode: m, min, quiet: true, scriv: scrivanie[d] })); if (fromHash()) root.classList.remove('carica'); else open('chi', { avvio: true }); root.classList.add('pronto'); }
   };
 }
