@@ -3,6 +3,8 @@ window.MV = {
   email: '',
   telefono: '',
   piva: '',
+  // Le fiamme su logo e System nella prima pagina: false per toglierle
+  fuoco: true,
   // La radio. In "server" va l'indirizzo https del programma radio.js che gira sul tuo PC, per esempio 'https://pc.nome.ts.net'.
   // Vuoto, o a PC spento, va in onda la selezione automatica con i brani del sito.
   radio: { nome: 'MVSystem Radio', server: '' },

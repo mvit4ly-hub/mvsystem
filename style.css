@@ -317,3 +317,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 #contesto button{white-space:nowrap}
 /* dj console: ogni zona si ridisegna per conto suo */
 .dj .jog,.dj .onde,.dj .vu,.dj .pano,.dj .tmp,.dj .libreria{contain:layout paint}.dj .disco{backface-visibility:hidden}
+/* la scritta che brucia */
+.sito h1.brucia{position:relative;isolation:isolate}.fiamme{position:absolute;z-index:-1;max-width:none;pointer-events:none}.brucia>span:last-child{transition:color 1.4s,text-shadow 1.4s}.arde>span:last-child{color:#fffaf0;text-shadow:0 0 .035em #5a1600,0 0 .16em #ff6a00a6}.brucia .segno-h svg{transition:filter 1.4s}.arde .segno-h svg{filter:drop-shadow(0 0 .1em #ff9a2ecc)}
+.fiamme[hidden]{display:none}
