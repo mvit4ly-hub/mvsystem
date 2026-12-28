@@ -11,6 +11,7 @@
   }
   const suona = (nodo, vol, dove = 0) => { const g = ctx.createGain(); g.gain.value = vol * piano(); nodo.connect(g); if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = dove; g.connect(p); p.connect(uscita); } else g.connect(uscita); return g; };
   MVOS.suoni = {
+    nodi() { return pronto() ? { ctx, collega: suona } : null; }, // per gli altri suoni del sito
     get acceso() { try { return localStorage.getItem(CHIAVE) !== 'no'; } catch { return true; } },
     set acceso(v) { try { localStorage.setItem(CHIAVE, v ? 'si' : 'no'); } catch { /* resta com'e' */ } },
     get attivo() { return !!pronto(); },
