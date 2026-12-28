@@ -1,7 +1,7 @@
 // Il suono del vetro che va in pezzi: nessun file audio, lo calcola il browser. E' ogni volta diverso.
 {
   const CHIAVE = 'mvos-suono-vetro', calmo = matchMedia('(prefers-reduced-motion: reduce)');
-  let ctx = null, timbri = null, fine = null, timer = 0;
+  let ctx = null, timbri = null, timer = 0;
   const caso = (a, b) => a + Math.random() * (b - a);
 
   // un frammento di vetro che tintinna: pochi modi acuti non armonici, ognuno si spegne per conto suo
@@ -39,7 +39,7 @@
     set acceso(v) { try { localStorage.setItem(CHIAVE, v ? 'si' : 'no'); } catch { /* resta com'e' */ } },
     // durante il clic: cosi' il browser lascia passare l'audio
     sveglia() { if (!this.acceso || calmo.matches) return; clearTimeout(timer); try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); prepara(); } catch { ctx = null; } },
-    parti(x) { if (!ctx || !this.acceso || calmo.matches) return; try { const g = componi(ctx, ctx.currentTime + .01, x); fine = () => { g.gain.setTargetAtTime(0, ctx.currentTime, .05); }; timer = setTimeout(() => { ctx.close(); ctx = null; fine = null; }, 5000); } catch (e) { console.warn('suono', e); } },
-    zitto() { fine?.(); }, componi
+    parti(x) { if (!ctx || !this.acceso || calmo.matches) return; try { componi(ctx, ctx.currentTime + .01, x); timer = setTimeout(() => { ctx.close(); ctx = null; }, 5000); } catch (e) { console.warn('suono', e); } },
+    componi
   };
 }
