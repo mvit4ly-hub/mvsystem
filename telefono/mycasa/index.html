@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>/* i dati di prova stanno in cassetti separati da quelli dell'app vera, che ha lo stesso indirizzo di base */(()=>{const P='mvos-telefono-mycasa:',S=Storage.prototype;for(const k of['getItem','setItem','removeItem']){const f=S[k];S[k]=function(n,...a){return f.call(this,P+n,...a)}}})()</script>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>MyCasa, agenda di famiglia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b3cb4">
+  <script type="module" crossorigin src="./assets/index-DsN82lKf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CzZbohnV.css">
+</head>
+<body>
+<div id="root"></div>
+<!-- Schermata di caricamento: si vede finché l'app non disegna la prima pagina, poi sparisce da sola -->
+<div id="carico" role="status" aria-live="polite">
+<style>#carico{z-index:9;color:#fff;text-align:center;background:#1b3cb4;place-content:center;justify-items:center;gap:14px;padding:24px;font:600 17px/1.4 system-ui,sans-serif;display:grid;position:fixed;inset:0}#root:not(:empty)~#carico{display:none}#carico svg{width:76px;height:76px;animation:1.1s ease-in-out infinite zampa}#carico b{letter-spacing:.2px;font-size:30px}#carico i{background:#ffffff38;border-radius:3px;width:150px;height:6px;display:block;overflow:hidden}#carico i:after{content:"";background:#ffd62e;border-radius:3px;width:40%;height:100%;animation:1.2s ease-in-out infinite barra;display:block}#carico p{opacity:.85;max-width:260px;margin:0;font-size:15px;font-weight:500}#carico button{font:inherit;color:#141a33;background:#ffd62e;border:0;border-radius:22px;min-height:44px;padding:11px 24px;display:none}#carico.lento button{display:block}@keyframes zampa{50%{transform:translateY(-6px)rotate(-8deg)}}@keyframes barra{0%{transform:translate(-100%)}to{transform:translate(250%)}}@media (prefers-reduced-motion:reduce){#carico *{animation:none!important}}</style>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.500" fill="#ffd62e"/><path d="M12 12.500c-3 0-5.500 2.600-5.500 5 0 1.700 1.300 2.500 2.800 2.500 1.200 0 1.700-.5 2.700-.5s1.500.5 2.700.5c1.500 0 2.800-.8 2.800-2.500 0-2.400-2.500-5-5.500-5z" fill="#1b3cb4"/><g fill="#1b3cb4"><ellipse cx="6" cy="10.500" rx="1.700" ry="2.200"/><ellipse cx="9.300" cy="6.800" rx="1.700" ry="2.300"/><ellipse cx="14.700" cy="6.800" rx="1.700" ry="2.300"/><ellipse cx="18" cy="10.500" rx="1.700" ry="2.200"/></g></svg>
+<b>MyCasa</b><i></i><p>Caricamento…</p><button type="button" onclick="location.reload()">Riprova</button>
+<script>setTimeout(function(){var c=document.getElementById('carico');if(!c||document.getElementById('root').firstChild)return;c.className='lento';c.querySelector('p').textContent='Ci sta mettendo un po’. Controlla che il telefono sia collegato a Internet.'},12000)</script>
+</div>
+</body>
+</html>
