@@ -1,9 +1,8 @@
 // Quando si chiude il sito: la pagina va in pezzi come un vetro e parte l'avvio di MVSystem OS.
 {
   const { el } = MVOS, calmo = matchMedia('(prefers-reduced-motion: reduce)'), aspetta = ms => new Promise(r => setTimeout(r, ms));
-  let attivo = false, prima = null;
-  // il colpo arriva ogni volta in un punto a caso, lontano dai bordi e da quello di prima
-  const punto = () => { let p; do p = [.14 + Math.random() * .72, .18 + Math.random() * .64]; while (prima && Math.hypot(p[0] - prima[0], p[1] - prima[1]) < .25); prima = p; return [p[0] * innerWidth, p[1] * innerHeight]; };
+  let attivo = false;
+  const punto = () => [innerWidth / 2, innerHeight / 2]; // il colpo arriva al centro dello schermo
 
   /* ---------- fotografia della finestra: un browser non sa fotografare la pagina, quindi la ridisegno su una tela ---------- */
   const colori = /rgba?\([^)]*\)/g, vuoto = c => !c || c === 'transparent' || /,\s*0\)$/.test(c) || /\/\s*0\)$/.test(c);
