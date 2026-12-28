@@ -292,3 +292,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 .ra-giu{flex:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;padding:14px 20px 18px}.ra-giu h3{margin:0 0 9px;font-size:16px;font-weight:620;color:var(--ink)}.ra-stili{display:flex;flex-wrap:wrap;gap:7px}.ra-stili button{min-height:38px;padding:0 13px;border:0;border-radius:6px;background:var(--su);font-size:15px;font-weight:560}.ra-stili button:hover{background:var(--su2)}.ra-stili [aria-pressed=true]{background:var(--giallo);color:#06203f}.ra-giu ol{margin:0;padding:0;list-style:none}.ra-giu li{display:flex;gap:10px;justify-content:space-between;padding:5px 0;font-size:15px;border-bottom:1px solid var(--riga)}.ra-giu li b{font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ra-giu li span{flex:none;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.ra-testo b.scorre{animation:none}}
 .tasti button[hidden]{display:none}
+/* il logo del menu lampeggia; si ferma col menu aperto o col mouse sopra */
+#avvio{position:relative}#avvio::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(closest-side,#9fd0ffb8,#4ba3ff59 48%,#4ba3ff00);opacity:0;pointer-events:none;animation:lampo-luce 2s ease-in-out infinite}#avvio svg{position:relative;animation:lampo 2s ease-in-out infinite}
+@keyframes lampo{0%,100%{opacity:1}50%{opacity:.28}}@keyframes lampo-luce{0%,100%{opacity:1}50%{opacity:0}}
+#avvio:hover::before,#avvio:hover svg,#avvio[aria-expanded=true]::before,#avvio[aria-expanded=true] svg{animation:none}
+@media (prefers-reduced-motion:reduce){#avvio::before,#avvio svg{animation:none}}
