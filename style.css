@@ -62,7 +62,6 @@ svg{display:block}[hidden]{display:none!important}
 #menu,#sotto,#calendario,#contesto{position:fixed;z-index:9001;background:var(--pan);border-radius:10px;box-shadow:0 0 0 1px #2f5688,0 20px 60px #000a}
 #menu{left:8px;bottom:calc(var(--barra) + 8px);width:min(480px,calc(100vw - 16px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);display:flex;flex-direction:column;overflow:hidden;animation:su .18s cubic-bezier(.2,.9,.3,1)}
 @keyframes su{from{transform:translateY(18px);opacity:.3}}
-#cerca{margin:16px 16px 8px;height:46px;padding:0 14px;border:2px solid var(--blu);border-radius:7px;background:var(--f0)}
 #elenco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 12px 14px;overflow:auto}#elenco p{grid-column:1/-1;margin:14px 6px;color:var(--soft)}
 #elenco button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;border:0;border-radius:7px;background:none;font-size:14px;line-height:1.2}#elenco button:hover{background:var(--velo)}#elenco svg{width:42px;height:42px;filter:drop-shadow(0 0 .6px #ffffff59)}
 .piede{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--scuro);color:#fff;font-weight:640}.piede .marchio svg{width:38px}.piede button{margin-left:auto;min-height:42px;border:0;border-radius:6px;padding:0 14px;background:#ffffff24}.piede button:hover{background:#ffffff40}
@@ -297,3 +296,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 @keyframes lampo{0%,100%{opacity:1}50%{opacity:.28}}@keyframes lampo-luce{0%,100%{opacity:1}50%{opacity:0}}
 #avvio:hover::before,#avvio:hover svg,#avvio[aria-expanded=true]::before,#avvio[aria-expanded=true] svg{animation:none}
 @media (prefers-reduced-motion:reduce){#avvio::before,#avvio svg{animation:none}}
+/* ricerca nella barra, accanto al logo */
+#ricerca{flex:none;width:196px;height:38px;align-self:center;margin:0 4px;display:flex;align-items:center;gap:9px;padding:0 13px;border-radius:19px;background:#061d3c;box-shadow:inset 0 0 0 1px #4d86c6;cursor:text;transition:box-shadow .15s,background .15s}#ricerca:hover{background:#0a2850}#ricerca:focus-within{background:#04152c;box-shadow:inset 0 0 0 2px var(--giallo)}
+#ricerca svg{flex:none;width:20px;height:20px;fill:none;stroke:#cfe2f7;stroke-width:2;stroke-linecap:round}#cerca{flex:1;min-width:0;width:0;height:100%;border:0;background:none;color:#fff;font-size:15.5px;outline:none!important;box-shadow:none!important;color-scheme:dark}#cerca::placeholder{color:#b9d4f3;opacity:1}#cerca::-webkit-search-cancel-button{cursor:pointer}
+#elenco{padding-top:14px}.trovati #elenco button:first-child{background:var(--su);box-shadow:inset 0 0 0 1.5px #4ba3ff}
+@media (max-width:1180px){#ricerca{width:128px}}
