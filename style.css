@@ -317,3 +317,4 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 #contesto button{white-space:nowrap}
 /* dj console: ogni zona si ridisegna per conto suo */
 .dj .jog,.dj .onde,.dj .vu,.dj .pano,.dj .tmp,.dj .libreria{contain:layout paint}.dj .disco{backface-visibility:hidden}
+.lt{display:inline-block}
