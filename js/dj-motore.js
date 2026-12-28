@@ -34,6 +34,6 @@
       }
     }
   }
-  if (typeof registerProcessor === 'function') registerProcessor('piatto', class extends AudioWorkletProcessor { constructor() { super(); this.m = new Piatto(sampleRate); this.c = 0; this.port.onmessage = e => { this.m.ordine(e.data); this.di(); }; } di() { const m = this.m; this.port.postMessage({ p: m.p, v: m.tocco || !m.suona || m.rit ? m.v : m.vel, t: currentTime, on: m.suona, fine: m.fine }); m.fine = false; } process(_, o) { const c = o[0]; this.m.rendi(c[0], c[1] || c[0]); if (++this.c % 5 === 0) this.di(); return true; } });
+  if (typeof registerProcessor === 'function') registerProcessor('piatto', class extends AudioWorkletProcessor { constructor() { super(); this.m = new Piatto(sampleRate); this.c = 0; this.port.onmessage = e => { this.m.ordine(e.data); this.di(); }; } di() { const m = this.m; this.port.postMessage({ p: m.p, v: m.tocco || !m.suona || m.rit ? m.v : m.vel, t: currentTime, on: m.suona, fine: m.fine }); m.fine = false; } process(_, o) { const c = o[0]; this.m.rendi(c[0], c[1] || c[0]); if (++this.c >= (this.m.tocco || this.m.rit ? 4 : 12)) { this.c = 0; this.di(); } return true; } });
   else root.PIATTO = Piatto;
 })(globalThis);
