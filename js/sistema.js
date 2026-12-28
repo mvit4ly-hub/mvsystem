@@ -126,7 +126,7 @@
   $('ora').onclick = () => { const on = $('calendario').hidden; hideAll(); if (on) { month = new Date(); cal(); $('calendario').hidden = false; } };
   desk.addEventListener('contextmenu', ev => {
     const mt = MVOS.meteo; if (ev.target.closest('.meteo a,.meteo input')) return; ev.preventDefault(); hideAll(); if (ev.target.closest('.meteo')) return contesto([['Cambia città', mt.scegli], ['Aggiorna il meteo', mt.aggiorna], ['Nascondi il meteo', () => mt.accendi(false)]], ev); const ic = ev.target.closest('.icona'), a = ic && shown().find(x => node[x.id] === ic);
-    contesto(a ? [['Apri', () => open(a.id)], ['Togli dal desktop', () => togliIcona(a.id)]] : [['Cambia sfondo', () => open('impostazioni')], ['Riordina le icone', tidy], [mt.acceso ? 'Nascondi il meteo' : 'Mostra il meteo', () => mt.accendi(!mt.acceso)], ['Apri Pixel', () => open('disegno')], ['Informazioni su MVSystem OS', () => open('chi')]], ev);
+    contesto(a ? [['Apri', () => open(a.id)], ['Togli dal desktop', () => togliIcona(a.id)]] : [['Cambia sfondo', () => open('impostazioni')], ['Riordina le icone', tidy], [mt.acceso ? 'Nascondi il meteo' : 'Mostra il meteo', () => mt.accendi(!mt.acceso)]], ev);
   });
   function contesto(items, ev) {
     const m = $('contesto');
