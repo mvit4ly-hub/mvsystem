@@ -5,7 +5,7 @@ window.MV = {
   piva: '',
   // La radio. In "server" va l'indirizzo https del programma radio.js che gira sul tuo PC, per esempio 'https://pc.nome.ts.net'.
   // Vuoto, o a PC spento, va in onda la selezione automatica con i brani del sito.
-  radio: { nome: 'MVSystem Radio', server: '' },
+  radio: { nome: 'MVSystem Radio', server: 'https://desktop-pu1n8ff.tail2a75af.ts.net' },
   // Le app Android mostrate dentro l'app "Telefono", nella loro versione web. Per aggiungerne una copia il blocco tra { }.
   // url: indirizzo https della versione web, o una cartella dentro telefono/. apk e store: indirizzi https, facoltativi.
   telefono: [
