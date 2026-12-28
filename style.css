@@ -329,5 +329,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;padd
 @media (prefers-reduced-motion:reduce){.hr-velo>i{animation:none}}
 /* niente barra di scorrimento a destra nel sito: si scorre con la rotella */
 .sito .cont{scrollbar-width:none}.sito .cont::-webkit-scrollbar{display:none}
-.sito .intro-p{max-width:none;text-wrap:wrap}
+.sito .intro-p{max-width:548px;text-wrap:wrap;text-align:justify;hyphens:none}
 .hr-mano,.hr-mano *{cursor:pointer!important}
