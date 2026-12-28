@@ -61,12 +61,15 @@
 
   /* ---------- finestre ---------- */
   const setBox = (w, b) => { w.box = b; w.el.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;z-index:${w.z}`; w.onsize?.(); };
+  // un'app con "copre" (il sito) quando e' ingrandita e davanti prende tutto lo schermo, anche il posto della barra
+  const copre = w => !!w && w === active && w.app.copre && w.mode === 'max' && !w.min, areaDi = w => copre(w) ? { x: 0, y: 0, w: W(), h: innerHeight } : area4(w.mode);
+  const copri = () => { const c = copre(active); root.classList.toggle('copre', c); $('barra').inert = c; wins.forEach(w => { if (w.app.copre && w.mode === 'max') { const a = areaDi(w); if (a.h !== w.box.h || a.w !== w.box.w) setBox(w, a); } }); };
   const area4 = m => m === 'max' ? { x: 0, y: 0, w: W(), h: H() } : { x: m === 'sx' ? 0 : Math.ceil(W() / 2), y: 0, w: Math.floor(W() / 2), h: H() };
-  function mode(w, m) { if (m && !w.mode) w.free = w.box; w.mode = m; w.el.classList.toggle('piena', !!m); w.el.classList.toggle('max', m === 'max'); w.big.setAttribute('aria-label', m === 'max' ? 'Ripristina' : 'Ingrandisci'); setBox(w, m ? area4(m) : fit(w.free || w.box)); save(); }
+  function mode(w, m) { if (m && !w.mode) w.free = w.box; w.mode = m; w.el.classList.toggle('piena', !!m); w.el.classList.toggle('max', m === 'max'); w.big.setAttribute('aria-label', m === 'max' ? 'Ripristina' : 'Ingrandisci'); setBox(w, m ? areaDi(w) : fit(w.free || w.box)); copri(); save(); }
   const fit = b => { const w = Math.min(b.w, W()), h = Math.min(b.h, H()); return { w, h, x: clamp(b.x, 60 - w, W() - 60), y: clamp(b.y, 0, H() - 40) }; };
   function focus(w) {
     active = w; wins.forEach(o => { const on = o === w; o.el.classList.toggle('attiva', on); o.tab.classList.toggle('attiva', on); on ? o.tab.setAttribute('aria-current', 'true') : o.tab.removeAttribute('aria-current'); });
-    if (w) { w.z = ++z; w.el.style.zIndex = z; } document.title = w ? `${w.app.nome} · MVSystem OS` : 'MVSystem OS';
+    if (w) { w.z = ++z; w.el.style.zIndex = z; } document.title = w ? `${w.app.nome} · MVSystem OS` : 'MVSystem OS'; copri();
   }
   const top = () => [...wins.values()].filter(w => !w.min).sort((a, b) => b.z - a.z)[0] || null;
   function minimize(w, on) { w.min = on; w.el.hidden = on; w.tab.classList.toggle('giu', on); on ? w.sleep?.() : w.onsize?.(); focus(on ? top() : w); save(); }
@@ -77,7 +80,7 @@
     const app = apps.get(id); if (!app) return; hideAll(); let w = wins.get(id);
     if (w) { if (w.min) minimize(w, false); else focus(w); w.arg?.(opt.arg); if (!opt.quiet) w.el.focus({ preventScroll: true }); return w; }
     const e = el('section', 'finestra'), bar = el('header', 'titolo', `${ICONE[app.icona]}<h2></h2><div class="tasti"><button aria-label="Riduci a icona"><svg viewBox="0 0 16 16"><path d="M3 11h10"/></svg></button><button aria-label="Ingrandisci"><svg viewBox="0 0 16 16"><path class="q1" d="M3 3h10v10H3z"/><path class="q2" d="M3 6h7v7H3zM6 6V3h7v7h-3"/></svg></button><button aria-label="Chiudi" class="chiudi"><svg viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button></div>`), body = el('div', 'corpo ' + (app.classe || ''));
-    bar.querySelector('h2').textContent = app.titolo || app.nome; e.tabIndex = -1; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', app.titolo || app.nome); e.append(bar, body); const [bMin, bMax, bClose] = bar.querySelectorAll('button');
+    bar.querySelector('h2').textContent = app.titolo || app.nome; e.tabIndex = -1; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', app.titolo || app.nome); e.append(bar, body); const [bMin, bMax, bClose] = bar.querySelectorAll('button'); if (app.copre && intero.possibile) { const bi = el('button', 'tasto-intero'); bi.onclick = () => intero.scambia(); bar.querySelector('.tasti').prepend(bi); intero.segna(bi); }
     const tab = el('button', 'scheda', ICONE[app.icona] + '<span></span>'); tab.lastChild.textContent = app.nome; tab.title = app.nome;
     w = { app, el: e, tab, body, big: bMax, z: ++z, mode: null, min: false }; wins.set(id, w); area.append(e); $('aperte').append(tab);
     const ww = app.w || 640, hh = app.h || 480, n = count++ % 6; setBox(w, fit(opt.box || { w: ww, h: hh, x: clamp((W() - ww) / 2 + 60 + n * 28 - 56, 0, W() - Math.min(ww, W())), y: clamp((H() - hh) / 2 - 30 + n * 26 - 40, 0, H() - Math.min(hh, H())) }));
@@ -138,9 +141,9 @@
   const entra = async () => { try { await root.requestFullscreen({ navigationUI: 'hide' }); return true; } catch { return false; } };
   const intero = { possibile: FS, get auto() { return store.get('intero', true); }, set auto(v) { store.set('intero', v); }, scambia() { if (dentro()) { smetti(); document.exitFullscreen().catch(() => {}); } else entra(); } };
   if (FS) {
-    const b = $('intero'), segna = () => { const d = dentro(); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg>`; b.title = d ? 'Esci dallo schermo intero' : 'Schermo intero'; b.setAttribute('aria-label', b.title); }; b.hidden = false; segna(); b.onclick = () => { hideAll(); intero.scambia(); };
+    const b = $('intero'), segna = (...x) => (x.length ? x : [b, ...document.querySelectorAll('.tasto-intero')]).forEach(b => { const d = dentro(); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg>`; b.title = d ? 'Esci dallo schermo intero' : 'Schermo intero'; b.setAttribute('aria-label', b.title); }); intero.segna = segna; b.hidden = false; segna(); b.onclick = () => { hideAll(); intero.scambia(); };
     let era = false; document.addEventListener('fullscreenchange', () => { const d = dentro(); if (era && !d) smetti(); era = d; segna(); });
-    const via = () => { removeEventListener('click', primo); removeEventListener('keyup', primo); }, primo = async e => { if (!intero.auto || smesso() || dentro() || (innerHeight >= screen.height - 2 && innerWidth >= screen.width - 2)) return via(); if (!e.isTrusted || e.key === 'Escape' || e.target.closest?.('#intero,a[href],input[type=file]') || !(navigator.userActivation?.isActive ?? true)) return; if (await entra()) via(); };
+    const via = () => { removeEventListener('click', primo); removeEventListener('keyup', primo); }, primo = async e => { if (!intero.auto || smesso() || dentro() || (innerHeight >= screen.height - 2 && innerWidth >= screen.width - 2)) return via(); if (!e.isTrusted || e.key === 'Escape' || e.target.closest?.('#intero,.tasto-intero,a[href],input[type=file]') || !(navigator.userActivation?.isActive ?? true)) return; if (await entra()) via(); };
     addEventListener('click', primo); addEventListener('keyup', primo);
   }
 
@@ -148,7 +151,7 @@
   const SF = { logo: 'url(img/sfondo-logo.jpg)', pc: 'url(img/sfondo-pc.jpg)', blu: 'none', giallo: 'none' };
   function wall(v) { if (v !== undefined) store.set('sfondo', v); v = store.get('sfondo', 'logo'); const own = typeof v === 'string' && /^data:image\/|^img\//.test(v); desk.style.backgroundImage = own ? `url("${v.replace(/["\\]/g, '')}")` : SF[v] || SF.logo; desk.dataset.sfondo = own ? 'foto' : v; }
 
-  let rs = 0; addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(() => { layout(); wins.forEach(w => { setBox(w, w.mode ? area4(w.mode) : fit(w.box)); }); }); });
+  let rs = 0; addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(() => { layout(); wins.forEach(w => { setBox(w, w.mode ? areaDi(w) : fit(w.box)); }); }); });
   const fromHash = () => { const id = location.hash.slice(1); if (apps.has(id)) { open(id); return true; } };
   addEventListener('hashchange', fromHash);
   window.MVOS = {
