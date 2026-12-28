@@ -105,7 +105,7 @@
   /* ---------- piu' desktop ----------
      ogni finestra sta su un desktop solo; icone, sfondo e radio sono comuni a tutti */
   const MASSIMO = 8; function nuova() { let n = 1; while (scrivanie.some(d => d.nome === 'Desktop ' + n)) n++; const d = { nome: 'Desktop ' + n }; scrivanie.push(d); segnaQui(); save(); return d; }
-  function segnaQui() { const i = scrivanie.indexOf(qui) + 1, b = $('desktop'); b.querySelector('b').textContent = i; b.title = `${qui.nome}. Apri la vista dei desktop`; b.setAttribute('aria-label', `Desktop: ${qui.nome}, ${i} di ${scrivanie.length}`); }
+  function segnaQui() { const i = scrivanie.indexOf(qui) + 1, b = $('desktop'); b.title = `${qui.nome}. Apri la vista dei desktop`; b.setAttribute('aria-label', `Desktop: ${qui.nome}, ${i} di ${scrivanie.length}`); }
   let scivola = [], avvisa = 0; const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   function vai(d, senzaFuoco) { // passa a un altro desktop: le finestre di prima escono da un lato, le altre entrano
     if (!d || d === qui || document.querySelector('.riavvio') || active?.avvio && copre(active)) return false; scivola.forEach(f => f()); scivola = []; const verso = scrivanie.indexOf(d) > scrivanie.indexOf(qui) ? 1 : -1, anima = !calmo.matches && !document.hidden; qui = d;
