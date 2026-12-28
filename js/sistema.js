@@ -132,6 +132,18 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (['menu', 'calendario', 'contesto'].some(i => !$(i).hidden)) { hideAll(); $('avvio').focus(); } } });
   document.addEventListener('click', e => { const b = e.target.closest('[data-apri]'); if (b) open(b.dataset.apri, { arg: b.dataset.arg }); });
 
+  /* ---------- schermo intero ----------
+     i browser lo permettono solo dopo un gesto di chi guarda: parte da solo al primo clic o tasto. Chi esce non viene riportato dentro */
+  const FS = document.fullscreenEnabled, dentro = () => !!document.fullscreenElement, smetti = () => { try { sessionStorage.setItem('mvos-finestra', '1'); } catch {} }, smesso = () => { try { return !!sessionStorage.getItem('mvos-finestra'); } catch { return false; } };
+  const entra = async () => { try { await root.requestFullscreen({ navigationUI: 'hide' }); return true; } catch { return false; } };
+  const intero = { possibile: FS, get auto() { return store.get('intero', true); }, set auto(v) { store.set('intero', v); }, scambia() { if (dentro()) { smetti(); document.exitFullscreen().catch(() => {}); } else entra(); } };
+  if (FS) {
+    const b = $('intero'), segna = () => { const d = dentro(); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg>`; b.title = d ? 'Esci dallo schermo intero' : 'Schermo intero'; b.setAttribute('aria-label', b.title); }; b.hidden = false; segna(); b.onclick = () => { hideAll(); intero.scambia(); };
+    let era = false; document.addEventListener('fullscreenchange', () => { const d = dentro(); if (era && !d) smetti(); era = d; segna(); });
+    const via = () => { removeEventListener('click', primo); removeEventListener('keyup', primo); }, primo = async e => { if (!intero.auto || smesso() || dentro() || (innerHeight >= screen.height - 2 && innerWidth >= screen.width - 2)) return via(); if (!e.isTrusted || e.key === 'Escape' || e.target.closest?.('#intero,a[href],input[type=file]') || !(navigator.userActivation?.isActive ?? true)) return; if (await entra()) via(); };
+    addEventListener('click', primo); addEventListener('keyup', primo);
+  }
+
   /* ---------- sfondo ---------- */
   const SF = { logo: 'url(img/sfondo-logo.jpg)', pc: 'url(img/sfondo-pc.jpg)', blu: 'none', giallo: 'none' };
   function wall(v) { if (v !== undefined) store.set('sfondo', v); v = store.get('sfondo', 'logo'); const own = typeof v === 'string' && /^data:image\/|^img\//.test(v); desk.style.backgroundImage = own ? `url("${v.replace(/["\\]/g, '')}")` : SF[v] || SF.logo; desk.dataset.sfondo = own ? 'foto' : v; }
@@ -140,7 +152,7 @@
   const fromHash = () => { const id = location.hash.slice(1); if (apps.has(id)) { open(id); return true; } };
   addEventListener('hashchange', fromHash);
   window.MVOS = {
-    app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, sfondo: wall, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
+    app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, sfondo: wall, intero, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
     avvia() { MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} old.filter(o => apps.has(o[0]) && o[0] !== 'chi').forEach(([id, box, m, min]) => open(id, { box, mode: m, min, quiet: true })); if (!fromHash()) open('chi'); root.classList.add('pronto'); }
   };
 }
