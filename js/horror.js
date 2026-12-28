@@ -9,9 +9,7 @@
     lama: { p: [.375, .48], corpo: [[.42,.3],[.56,.5],[.45,.75]], r: 0.27, k: 0.44, giri: 2.5, ms: 280, crepa: .34, suono: 'sega', vel: 1, sangue: 1.2 },
     mannaia: { p: [.31, .37], corpo: [[.24,.2],[.4,.5],[.89,.74]], r: 0.13, k: 0.45, giri: 1.25, ms: 270, crepa: .34, suono: 'tonfo', vel: 1.05, sangue: 1.15 },
     piccone: { p: [.348, .416], corpo: [[.35,.42],[.5,.22],[.84,.1],[.5,.22],[.86,.88]], r: 0.09, k: 0.6, giri: 1, ms: 330, crepa: .38, suono: 'tonfo', vel: .72, sangue: 1.1 },
-    falcetto: { p: [.195, .165], corpo: [[.2,.14],[.4,.05],[.53,.25],[.89,.73]], r: 0.1, k: 0.48, giri: 1.5, ms: 270, crepa: .22, suono: 'lamina', vel: .75, sangue: .85 },
-    forbici: { p: [.285, .665], corpo: [[.285,.665],[.5,.5],[.62,.17],[.86,.44]], r: 0.13, k: 0.38, giri: 1.25, ms: 220, crepa: .2, suono: 'lamina', vel: 1.35, sangue: .75 },
-    cacciavite: { p: [.7, .31], corpo: [[.7,.31],[.07,.86]], r: 0.13, k: 0.38, giri: 1.5, ms: 230, crepa: .17, suono: 'lamina', vel: .9, sangue: .65 }
+    forbici: { p: [.285, .665], corpo: [[.285,.665],[.5,.5],[.62,.17],[.86,.44]], r: 0.13, k: 0.38, giri: 1.25, ms: 220, crepa: .2, suono: 'lamina', vel: 1.35, sangue: .75 }
   };
 
   /* ---------- suoni ---------- */
@@ -97,7 +95,7 @@
     const programma = ms => { clearTimeout(t); if (on && !gone && !calmo.matches) t = setTimeout(() => { programma(colpisci() ? caso(5000, 11000) : 2500); }, ms); };
     const pagina = i => { pag = i; if (on) programma(i ? caso(1300, 3200) : 5000); };
     function luce() { clearTimeout(tLuce); if (!on || gone) return; if (visibile() && !calmo.matches) { if (performance.now() - mosso > 3500) { const n = performance.now() / 1000; torcia(66 + Math.sin(n * .5) * 13, 48 + Math.sin(n * .83) * 15); } if (Math.random() < .035) { b.style.setProperty('--luce', caso(.45, .8).toFixed(2)); lato = 3; } else if (lato && !--lato) b.style.setProperty('--luce', 1); } tLuce = setTimeout(luce, 110); }
-    const metti = v => { on = v; w.el.classList.toggle('horror', v); btn.setAttribute('aria-pressed', v); btn.title = v ? 'Spegni il tema horror' : 'Accendi il tema horror';  clearTimeout(t); clearTimeout(tLuce); if (v) { carica(); velo.style.setProperty('--grana', `url(${fuGrana()})`); b.append(velo); sez[0].querySelector('.cont .fai')?.after(nota); torcia(mx, my); luce(); if (pag >= 0) programma(2500); } else { drone?.fine(); drone = null; sg.fine(); piantati.forEach(o => clearTimeout(o.tempo)); piantati.clear(); vetro.replaceChildren(); velo.remove(); nota.remove(); } };
+    const metti = v => { on = v; w.el.classList.toggle('horror', v); b.tv?.(v); btn.setAttribute('aria-pressed', v); btn.title = v ? 'Spegni il tema horror' : 'Accendi il tema horror';  clearTimeout(t); clearTimeout(tLuce); if (v) { carica(); velo.style.setProperty('--grana', `url(${fuGrana()})`); b.append(velo); sez[0].querySelector('.cont .fai')?.after(nota); torcia(mx, my); luce(); if (pag >= 0) programma(2500); } else { drone?.fine(); drone = null; sg.fine(); piantati.forEach(o => clearTimeout(o.tempo)); piantati.clear(); vetro.replaceChildren(); velo.remove(); nota.remove(); } };
     btn.onclick = () => { store.set('horror', !on); metti(!on); }; metti(MVOS.horror.acceso); MVOS.horror.prova = (n, ...a) => { lancia(n, ...a); }; MVOS.horror.colpisci = colpisci; MVOS.horror.ferma = () => clearTimeout(t);
     return { pagina, fine() { gone = true; clearTimeout(t); clearTimeout(tLuce); piantati.forEach(o => clearTimeout(o.tempo)); sg.fine(); drone?.fine(); drone = null; } };
   } };
