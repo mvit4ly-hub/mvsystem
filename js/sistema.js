@@ -1,0 +1,146 @@
+// MVSystem OS: scrivania, icone, finestre, barra, menu. Le app si registrano con MVOS.app({...}) in app.js.
+{
+  const $ = id => document.getElementById(id), root = document.documentElement, clamp = (v, a, b) => Math.min(Math.max(a, b), Math.max(a, v));
+  const store = { get(k, d) { try { const v = localStorage.getItem('mvos-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('mvos-' + k, JSON.stringify(v)); } catch {} } };
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+  const apps = new Map(), wins = new Map(), desk = $('scrivania'), area = $('finestre'), BAR = 56;
+  const W = () => innerWidth, H = () => innerHeight - BAR;
+  let z = 10, active = null, count = 0;
+
+  /* ---------- trascinamento unico per icone, finestre e bordi (mouse, dita, mano) ---------- */
+  const drag = (ev, move, end) => {
+    if (ev.button) return; const x0 = ev.clientX, y0 = ev.clientY, id = ev.pointerId; let moved = false;
+    const m = e => { if (e.pointerId !== id) return; const dx = e.clientX - x0, dy = e.clientY - y0; if (!moved && Math.hypot(dx, dy) < 6) return; if (!moved) { moved = true; root.classList.add('trascina'); } move(dx, dy, e); };
+    const u = e => { if (e.pointerId !== id) return; removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); root.classList.remove('trascina'); if (moved) { const stop = c => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, { capture: true }), 60); } end?.(moved, e); };
+    addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u);
+  };
+
+  /* ---------- icone ---------- */
+  const CW = () => 104, CH = 104, PAD = () => 14;
+  const rows = () => Math.max(1, Math.floor((H() - 12) / CH)), cols = () => Math.max(1, Math.floor((W() - PAD()) / CW()));
+  let spots = store.get('icone', {});
+  let scelte = store.get('sul-desktop', {}); // icone aggiunte o tolte a mano; le app nelle cartelle del menu partono solo dal menu
+  const suDesk = a => scelte[a.id] ?? (a.scrivania !== false && !CARTELLE.some(c => c.soloMenu && c.app.includes(a.id))), shown = () => [...apps.values()].filter(suDesk), node = {};
+  const togliIcona = id => { fissa(); scelte[id] = false; delete spots[id]; store.set('sul-desktop', scelte); store.set('icone', spots); icons(); };
+  const fissa = () => shown().forEach(a => { if (node[a.id]?.isConnected) spots[a.id] = [+node[a.id].dataset.c, +node[a.id].dataset.r]; });
+  function mettiIcona(id, x, y) { // nella casella libera piu' vicina al punto; senza punto, nella prima libera
+    fissa(); delete spots[id]; scelte[id] = true; store.set('sul-desktop', scelte); if (x !== undefined) { const busy = new Set(shown().filter(a => a.id !== id).map(a => spots[a.id] + '')), c = (x - PAD()) / CW() - .5, q = (y - 10) / CH - .5; let best = null, bd = 1e9; for (let i = 0; i < cols(); i++) for (let j = 0; j < rows(); j++) if (!busy.has(i + ',' + j) && !coperta(i, j)) { const d = (i - c) ** 2 + (j - q) ** 2; if (d < bd) { bd = d; best = [i, j]; } } if (best) spots[id] = best; }
+    store.set('icone', spots); icons(); pick([node[id]]);
+  }
+  const coperta = (c, r) => { const m = MVOS.meteo?.posto(); if (!m) return false; const x = PAD() + c * CW(), y = 10 + r * CH; return x + 90 > m.left && x < m.right && y + 90 > m.top && y < m.bottom; }; // sotto il riquadro del meteo non si mettono icone
+  function layout() {
+    const taken = new Set(), put = (id, c, r) => { taken.add(c + ',' + r); node[id].style.transform = `translate(${PAD() + c * CW()}px,${10 + r * CH}px)`; node[id].dataset.c = c; node[id].dataset.r = r; }, list = shown(), wait = [];
+    list.forEach(a => { const s = spots[a.id]; if (s && s[0] < cols() && s[1] < rows() && !taken.has(s + '') && !coperta(...s)) put(a.id, ...s); else wait.push(a); });
+    const cells = Array.from({ length: cols() * rows() }, (_, i) => [Math.floor(i / rows()), i % rows()]).filter(c => !coperta(...c)); let i = 0;
+    wait.forEach(a => { while (cells[i] && taken.has(cells[i] + '')) i++; put(a.id, ...(cells[i] || [0, 0])); });
+  }
+  function icons() {
+    $('icone').replaceChildren(); shown().forEach(a => {
+      const b = node[a.id] = el('button', 'icona', ICONE[a.icona] + '<span></span>'); b.lastChild.textContent = a.nome; $('icone').append(b);
+      b.addEventListener('click', () => open(a.id));
+      b.addEventListener('pointerdown', ev => {
+        const group = b.classList.contains('scelta') ? [...document.querySelectorAll('.icona.scelta')] : [b], from = group.map(g => [PAD() + g.dataset.c * CW(), 10 + g.dataset.r * CH]);
+        if (!b.classList.contains('scelta')) pick([]);
+        drag(ev, (dx, dy) => group.forEach((g, i) => { g.classList.add('volo'); g.style.transform = `translate(${from[i][0] + dx}px,${from[i][1] + dy}px)`; }), (moved, e) => {
+          if (!moved) return; const dx = e.clientX - ev.clientX, dy = e.clientY - ev.clientY;
+          const others = shown().filter(a => !group.includes(node[a.id])), busy = new Set(others.map(a => node[a.id].dataset.c + ',' + node[a.id].dataset.r)); others.forEach(a => { spots[a.id] = [+node[a.id].dataset.c, +node[a.id].dataset.r]; });
+          group.forEach((g, i) => { g.classList.remove('volo'); let c = clamp(Math.round((from[i][0] + dx - PAD()) / CW()), 0, cols() - 1), r = clamp(Math.round((from[i][1] + dy - 10) / CH), 0, rows() - 1), best = null, bd = 1e9;
+            for (let x = 0; x < cols(); x++) for (let y = 0; y < rows(); y++) if (!busy.has(x + ',' + y) && !coperta(x, y)) { const d = (x - c) ** 2 + (y - r) ** 2; if (d < bd) bd = d, best = [x, y]; }
+            best ||= [0, 0]; busy.add(best + ''); spots[shown().find(a => node[a.id] === g).id] = best; });
+          store.set('icone', spots); layout();
+        });
+      });
+    }); layout();
+  }
+  const pick = list => document.querySelectorAll('.icona').forEach(i => i.classList.toggle('scelta', list.includes(i)));
+  const tidy = () => { spots = {}; store.set('icone', spots); layout(); };
+  desk.addEventListener('pointerdown', ev => {
+    if (ev.target.closest('.icona,.meteo') || ev.button) return; focus(null); pick([]); const box = $('lazo');
+    drag(ev, (dx, dy, e) => { const x = Math.min(ev.clientX, e.clientX), y = Math.min(ev.clientY, e.clientY), w = Math.abs(dx), h = Math.abs(dy); box.hidden = false; box.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; pick([...document.querySelectorAll('.icona')].filter(i => { const r = i.getBoundingClientRect(); return r.right > x && r.left < x + w && r.bottom > y && r.top < y + h; })); }, () => { box.hidden = true; });
+  });
+
+  /* ---------- finestre ---------- */
+  const setBox = (w, b) => { w.box = b; w.el.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;z-index:${w.z}`; w.onsize?.(); };
+  const area4 = m => m === 'max' ? { x: 0, y: 0, w: W(), h: H() } : { x: m === 'sx' ? 0 : Math.ceil(W() / 2), y: 0, w: Math.floor(W() / 2), h: H() };
+  function mode(w, m) { if (m && !w.mode) w.free = w.box; w.mode = m; w.el.classList.toggle('piena', !!m); w.el.classList.toggle('max', m === 'max'); w.big.setAttribute('aria-label', m === 'max' ? 'Ripristina' : 'Ingrandisci'); setBox(w, m ? area4(m) : fit(w.free || w.box)); save(); }
+  const fit = b => { const w = Math.min(b.w, W()), h = Math.min(b.h, H()); return { w, h, x: clamp(b.x, 60 - w, W() - 60), y: clamp(b.y, 0, H() - 40) }; };
+  function focus(w) {
+    active = w; wins.forEach(o => { const on = o === w; o.el.classList.toggle('attiva', on); o.tab.classList.toggle('attiva', on); on ? o.tab.setAttribute('aria-current', 'true') : o.tab.removeAttribute('aria-current'); });
+    if (w) { w.z = ++z; w.el.style.zIndex = z; } document.title = w ? `${w.app.nome} · MVSystem OS` : 'MVSystem OS';
+  }
+  const top = () => [...wins.values()].filter(w => !w.min).sort((a, b) => b.z - a.z)[0] || null;
+  function minimize(w, on) { w.min = on; w.el.hidden = on; w.tab.classList.toggle('giu', on); on ? w.sleep?.() : w.onsize?.(); focus(on ? top() : w); save(); }
+  function close(id) { const w = wins.get(id); if (!w) return; w.done?.(); w.el.remove(); w.tab.remove(); wins.delete(id); const t = top(); focus(t); (t ? t.el : node[id] || $('avvio')).focus?.({ preventScroll: true }); save(); }
+  const save = () => { try { sessionStorage.setItem('mvos-finestre', JSON.stringify([...wins.values()].sort((a, b) => a.z - b.z).map(w => [w.app.id, w.mode ? w.free : w.box, w.mode, w.min]))); } catch {} };
+
+  function open(id, opt = {}) {
+    const app = apps.get(id); if (!app) return; hideAll(); let w = wins.get(id);
+    if (w) { if (w.min) minimize(w, false); else focus(w); w.arg?.(opt.arg); if (!opt.quiet) w.el.focus({ preventScroll: true }); return w; }
+    const e = el('section', 'finestra'), bar = el('header', 'titolo', `${ICONE[app.icona]}<h2></h2><div class="tasti"><button aria-label="Riduci a icona"><svg viewBox="0 0 16 16"><path d="M3 11h10"/></svg></button><button aria-label="Ingrandisci"><svg viewBox="0 0 16 16"><path class="q1" d="M3 3h10v10H3z"/><path class="q2" d="M3 6h7v7H3zM6 6V3h7v7h-3"/></svg></button><button aria-label="Chiudi" class="chiudi"><svg viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button></div>`), body = el('div', 'corpo ' + (app.classe || ''));
+    bar.querySelector('h2').textContent = app.titolo || app.nome; e.tabIndex = -1; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', app.titolo || app.nome); e.append(bar, body); const [bMin, bMax, bClose] = bar.querySelectorAll('button');
+    const tab = el('button', 'scheda', ICONE[app.icona] + '<span></span>'); tab.lastChild.textContent = app.nome; tab.title = app.nome;
+    w = { app, el: e, tab, body, big: bMax, z: ++z, mode: null, min: false }; wins.set(id, w); area.append(e); $('aperte').append(tab);
+    const ww = app.w || 640, hh = app.h || 480, n = count++ % 6; setBox(w, fit(opt.box || { w: ww, h: hh, x: clamp((W() - ww) / 2 + 60 + n * 28 - 56, 0, W() - Math.min(ww, W())), y: clamp((H() - hh) / 2 - 30 + n * 26 - 40, 0, H() - Math.min(hh, H())) }));
+    bMin.onclick = () => minimize(w, true); bMax.onclick = () => mode(w, w.mode === 'max' ? null : 'max'); bClose.onclick = () => close(id); tab.onclick = () => active === w && !w.min ? minimize(w, true) : w.min ? minimize(w, false) : focus(w);
+    e.addEventListener('pointerdown', () => { hideAll(); if (active !== w) focus(w); }, true);
+    bar.addEventListener('dblclick', ev => { if (!ev.target.closest('button')) mode(w, w.mode === 'max' ? null : 'max'); });
+    bar.addEventListener('pointerdown', ev => {
+      if (ev.target.closest('button')) return; let s = { ...w.box }, snap = null;
+      drag(ev, (dx, dy, m) => {
+        if (w.mode) { const f = w.free, k = (ev.clientX - w.box.x) / w.box.w; mode(w, null); s = { ...f, x: ev.clientX - f.w * k, y: 0 }; }
+        setBox(w, { ...s, x: clamp(s.x + dx, 60 - s.w, W() - 60), y: clamp(s.y + dy, 0, H() - 40) });
+        snap = m.clientY < 6 ? 'max' : m.clientX < 8 ? 'sx' : m.clientX > W() - 8 ? 'dx' : null; const g = $('aggancio'); g.hidden = !snap; if (snap) { const a = area4(snap); g.style.cssText = `left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px`; }
+      }, moved => { $('aggancio').hidden = true; if (snap) { w.free = { ...s }; mode(w, snap); w.free = { ...s }; } else if (moved) save(); });
+    });
+    ['n', 's', 'o', 'e', 'no', 'ne', 'so', 'se'].forEach(d => { const h = el('i', 'bordo b-' + d); e.append(h); h.addEventListener('pointerdown', ev => { if (w.mode) return; const s = { ...w.box }; drag(ev, (dx, dy) => { const b = { ...s }, mw = 280, mh = 180; if (/e$/.test(d)) b.w = clamp(s.w + dx, mw, W() - s.x); if (/o$/.test(d)) { b.w = clamp(s.w - dx, mw, s.w + s.x); b.x = s.x + s.w - b.w; } if (/^s/.test(d)) b.h = clamp(s.h + dy, mh, H() - s.y); if (/^n/.test(d)) { b.h = clamp(s.h - dy, mh, s.h + s.y); b.y = s.y + s.h - b.h; } setBox(w, b); }, save); }); });
+    w.done = app.apri?.(body, w, opt.arg); if (opt.mode || (app.pieno && !opt.box)) mode(w, opt.mode || 'max'); if (opt.min) minimize(w, true); else focus(w); if (!opt.quiet) e.focus({ preventScroll: true }); save(); return w;
+  }
+
+  /* ---------- barra, menu, calendario ---------- */
+  const hideAll = () => { ['menu', 'calendario', 'contesto'].forEach(i => { $(i).hidden = true; }); chiudiSotto(); $('avvio').setAttribute('aria-expanded', 'false'); };
+  // cartelle del menu: si aprono di fianco, come in Windows. Cercando, le app dentro le cartelle si trovano lo stesso
+  const CARTELLE = [{ nome: 'Office', icona: 'office', app: ['scrivi', 'fogli', 'slide'], soloMenu: true }, { nome: 'Grafica', icona: 'cgrafica', app: ['disegno', 'galleria'] }, { nome: 'Musica', icona: 'cmusica', app: ['dj', 'player'] }, { nome: 'Utility', icona: 'cutility', app: ['note', 'calc', 'terminale', 'mano'] }], voce = a => { const b = el('button', '', ICONE[a.icona] + '<span></span>'); b.lastChild.textContent = a.nome; b.onclick = () => open(a.id); b.title = 'Trascina sul desktop per creare l’icona';
+    b.addEventListener('pointerdown', ev => { let g = null; drag(ev, (dx, dy, e) => { if (!g) { g = el('div', 'icona fantasma', ICONE[a.icona] + '<span></span>'); g.lastChild.textContent = a.nome; document.body.append(g); } g.style.transform = `translate(${e.clientX - 52}px,${e.clientY - 40}px)`; if (!$('menu').hidden && !e.target.closest?.('#menu,#sotto')) hideAll(); }, (moved, e) => { g?.remove(); if (!moved || e.type === 'pointercancel') return; if (e.clientY < H() && !document.elementFromPoint(e.clientX, e.clientY)?.closest('#menu,#sotto')) { hideAll(); mettiIcona(a.id, e.clientX, e.clientY); } }); });
+    b.oncontextmenu = ev => { ev.preventDefault(); hideAll(); contesto([['Apri', () => open(a.id)], suDesk(a) ? ['Togli dal desktop', () => togliIcona(a.id)] : ['Metti sul desktop', () => mettiIcona(a.id)]], ev); }; return b; };
+  let fuga = 0, aperta = null; const chiudiSotto = () => { clearTimeout(fuga); $('sotto').hidden = true; aperta?.setAttribute('aria-expanded', 'false'); aperta = null; };
+  const apriSotto = (b, c, fuoco) => {
+    clearTimeout(fuga); const s = $('sotto'); if (aperta !== b) { chiudiSotto(); aperta = b; b.setAttribute('aria-expanded', 'true'); s.setAttribute('aria-label', c.nome); s.replaceChildren(...c.app.filter(i => apps.has(i)).map(i => { const v = voce(apps.get(i)); v.setAttribute('role', 'menuitem'); return v; })); s.hidden = false;
+      const m = $('menu').getBoundingClientRect(), r = b.getBoundingClientRect(), k = s.getBoundingClientRect(); s.style.left = clamp(m.right - 4, 8, W() - k.width - 8) + 'px'; s.style.top = clamp(r.top - 6, 8, H() - k.height - 8) + 'px'; }
+    if (fuoco) s.querySelector('button').focus();
+  };
+  const cartella = c => { const b = el('button', 'cartella', ICONE[c.icona] + '<span></span><i aria-hidden="true"></i>'); b.children[1].textContent = c.nome; b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); b.onpointerenter = e => { if (e.pointerType !== 'touch') { clearTimeout(fuga); fuga = setTimeout(() => apriSotto(b, c), aperta && aperta !== b ? 220 : 90); } }; b.onpointerleave = () => { clearTimeout(fuga); fuga = setTimeout(chiudiSotto, 320); }; b.onclick = e => apriSotto(b, c, !e.detail); b.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); apriSotto(b, c, true); } }; return b; };
+  $('sotto').onpointerenter = () => clearTimeout(fuga); $('sotto').onpointerleave = () => { fuga = setTimeout(chiudiSotto, 320); };
+  $('sotto').onkeydown = e => { const v = [...$('sotto').children], i = v.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); v[(i + d + v.length) % v.length].focus(); } if (e.key === 'ArrowLeft' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); const b = aperta; chiudiSotto(); b?.focus(); } };
+  const list = q => { const t = q.trim().toLowerCase(), r = [...apps.values()].filter(a => (a.nome + ' ' + (a.parole || '') + ' ' + (CARTELLE.find(c => c.app.includes(a.id))?.nome || '')).toLowerCase().includes(t)); chiudiSotto(); const fuori = t ? r : r.filter(a => !CARTELLE.some(c => c.app.includes(a.id))); $('elenco').replaceChildren(...(t ? [] : CARTELLE.map(cartella)), ...(r.length ? fuori.map(voce) : [Object.assign(el('p'), { textContent: 'Nessun risultato. Prova con “pc”, “app” o “note”.' })])); };
+  $('avvio').innerHTML = ICONE.mv; document.querySelectorAll('.marchio').forEach(m => { m.innerHTML = m.closest('.piede') ? ICONE.mv : SEGNO; });
+  $('avvio').onclick = () => { const on = $('menu').hidden; hideAll(); if (on) { $('menu').hidden = false; $('avvio').setAttribute('aria-expanded', 'true'); $('cerca').value = ''; list(''); $('cerca').focus(); } };
+  $('cerca').oninput = e => list(e.target.value); $('cerca').onkeydown = e => { if (e.key === 'Enter') $('elenco').querySelector('button')?.click(); };
+  $('ordina').onclick = () => { tidy(); hideAll(); };
+  $('mostra').onclick = () => { hideAll(); const v = [...wins.values()], down = v.some(w => !w.min); v.sort((a, b) => a.z - b.z).forEach(w => minimize(w, down)); };
+  const tick = () => { const d = new Date(); $('ora').innerHTML = `<b>${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</b><span>${d.toLocaleDateString('it-IT')}</span>`; }; tick(); setInterval(tick, 5000);
+  let month = null; const cal = () => { const y = month.getFullYear(), m = month.getMonth(), off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), now = new Date(), c = $('calendario'); c.innerHTML = `<div class="mese"><button aria-label="Mese precedente">‹</button><b>${month.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}</b><button aria-label="Mese successivo">›</button></div><div class="giorni">${['lu', 'ma', 'me', 'gi', 've', 'sa', 'do'].map(g => `<span class="g">${g}</span>`).join('')}${'<span></span>'.repeat(off)}${Array.from({ length: n }, (_, i) => `<span${now.getFullYear() === y && now.getMonth() === m && now.getDate() === i + 1 ? ' class="oggi"' : ''}>${i + 1}</span>`).join('')}</div>`; const [a, b] = c.querySelectorAll('button'); a.onclick = () => { month = new Date(y, m - 1, 1); cal(); }; b.onclick = () => { month = new Date(y, m + 1, 1); cal(); }; };
+  $('ora').onclick = () => { const on = $('calendario').hidden; hideAll(); if (on) { month = new Date(); cal(); $('calendario').hidden = false; } };
+  desk.addEventListener('contextmenu', ev => {
+    const mt = MVOS.meteo; if (ev.target.closest('.meteo a,.meteo input')) return; ev.preventDefault(); hideAll(); if (ev.target.closest('.meteo')) return contesto([['Cambia città', mt.scegli], ['Aggiorna il meteo', mt.aggiorna], ['Nascondi il meteo', () => mt.accendi(false)]], ev); const ic = ev.target.closest('.icona'), a = ic && shown().find(x => node[x.id] === ic);
+    contesto(a ? [['Apri', () => open(a.id)], ['Togli dal desktop', () => togliIcona(a.id)]] : [['Cambia sfondo', () => open('impostazioni')], ['Riordina le icone', tidy], [mt.acceso ? 'Nascondi il meteo' : 'Mostra il meteo', () => mt.accendi(!mt.acceso)], ['Apri Pixel', () => open('disegno')], ['Informazioni su MVSystem OS', () => open('chi')]], ev);
+  });
+  function contesto(items, ev) {
+    const m = $('contesto');
+    m.replaceChildren(...items.map(([t, f]) => { const b = el('button'); b.setAttribute('role', 'menuitem'); b.textContent = t; b.onclick = () => { hideAll(); f(); }; return b; })); m.hidden = false; m.style.left = clamp(ev.clientX, 0, W() - 230) + 'px'; m.style.top = clamp(ev.clientY, 0, H() - items.length * 46 - 12) + 'px'; m.firstChild.focus();
+  }
+  addEventListener('pointerdown', e => { if (!e.target.closest('#menu,#sotto,#calendario,#contesto,#barra')) hideAll(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (['menu', 'calendario', 'contesto'].some(i => !$(i).hidden)) { hideAll(); $('avvio').focus(); } } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-apri]'); if (b) open(b.dataset.apri, { arg: b.dataset.arg }); });
+
+  /* ---------- sfondo ---------- */
+  const SF = { logo: 'url(img/sfondo-logo.jpg)', pc: 'url(img/sfondo-pc.jpg)', blu: 'none', giallo: 'none' };
+  function wall(v) { if (v !== undefined) store.set('sfondo', v); v = store.get('sfondo', 'logo'); const own = typeof v === 'string' && /^data:image\/|^img\//.test(v); desk.style.backgroundImage = own ? `url("${v.replace(/["\\]/g, '')}")` : SF[v] || SF.logo; desk.dataset.sfondo = own ? 'foto' : v; }
+
+  let rs = 0; addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(() => { layout(); wins.forEach(w => { setBox(w, w.mode ? area4(w.mode) : fit(w.box)); }); }); });
+  const fromHash = () => { const id = location.hash.slice(1); if (apps.has(id)) { open(id); return true; } };
+  addEventListener('hashchange', fromHash);
+  window.MVOS = {
+    app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, sfondo: wall, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
+    avvia() { MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} old.filter(o => apps.has(o[0]) && o[0] !== 'chi').forEach(([id, box, m, min]) => open(id, { box, mode: m, min, quiet: true })); if (!fromHash()) open('chi'); root.classList.add('pronto'); }
+  };
+}

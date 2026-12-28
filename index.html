@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>MVSystem OS</title>
+<meta name="claude:search" content="MVSystem OS, il sito di MV System costruito come un sistema operativo nel browser: scrivania con icone da spostare, finestre, barra delle applicazioni e menu. Si aprono pagine su programmazione e grafica con AI e app funzionanti: videoscrittura, foglio di calcolo e presentazioni che aprono e salvano file Word, Excel e PowerPoint, editor di immagini a livelli, blocco note, calcolatrice, terminale, lettore musicale con equalizzatore. Blu e giallo. Portfolio, web desktop.">
+<meta name="description" content="MVSystem OS è il sito di MV System: programmazione e grafica con AI, app Android, PC gaming, assistenza e recupero dati, dentro un sistema operativo che gira nel browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#013b78">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -134 2073 2073'%3E%3Cpath fill='%23fff' stroke='%23fff' stroke-width='165' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327ZM515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3Cpath fill='%23025dba' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327Z'/%3E%3Cpath fill='%23ffd01a' d='M515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// Telefono = si usa col dito e ha lo schermo piccolo: vede solo l'avviso. Computer e tablet aprono il sistema.
+if (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600) document.documentElement.classList.add('telefono');
+</script>
+</head>
+<body>
+<h1 class="solo-voce">MVSystem OS, il sistema di MV System</h1>
+<main id="scrivania" aria-label="Scrivania"><div id="icone"></div><div id="aggancio" hidden></div><div id="lazo" hidden></div></main>
+<div id="finestre"></div>
+
+<div id="menu" hidden role="dialog" aria-label="Menu di MVSystem OS">
+  <input id="cerca" type="search" placeholder="Cerca app e servizi" aria-label="Cerca app e servizi" autocomplete="off">
+  <div id="elenco"></div>
+  <div class="piede"><span class="marchio"></span><span>MVSYSTEM OS</span><button id="ordina">Riordina le icone</button></div>
+</div>
+<div id="sotto" hidden role="menu"></div>
+<div id="calendario" hidden role="dialog" aria-label="Calendario"></div>
+<div id="contesto" hidden role="menu"></div>
+
+<footer id="barra" aria-label="Barra delle applicazioni">
+  <button id="avvio" aria-label="Menu di MVSystem OS" aria-expanded="false"></button>
+  <div id="aperte"></div>
+  <div class="tray"><button id="mostra" aria-label="Mostra la scrivania" title="Mostra la scrivania"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6"/></svg></button><button id="ora" aria-label="Calendario"></button></div>
+</footer>
+
+<aside id="occhio" class="spento" hidden aria-label="Controllo con la mano">
+  <canvas id="vista" width="320" height="240" aria-hidden="true"></canvas><p id="stato" role="status"></p>
+</aside>
+<div id="puntatore" hidden aria-hidden="true"></div>
+
+<section id="telefono">
+  <div class="marchio"></div>
+  <h2>MVSystem OS si apre dal computer</h2>
+  <p>È un sistema con icone, finestre e app da usare con mouse e tastiera. Visita questa pagina da un PC per provarlo.</p>
+</section>
+
+<!-- Testi delle finestre: si modificano qui -->
+<div id="testi" hidden>
+  <article data-t="ai">
+    <h2>Programmazione con AI</h2>
+    <p>L’AI scrive in fretta. Decidere cosa serve, accorgersi di cosa non va e far funzionare tutto insieme resta il lavoro del programmatore.</p>
+    <ol class="passi">
+      <li><b>Descrivo</b> Trasformo la tua idea in istruzioni precise: cosa deve fare, per chi, con quali dati.</li>
+      <li><b>Genero</b> L’AI produce una prima versione. In poco tempo hai qualcosa da toccare.</li>
+      <li><b>Provo</b> La uso davvero, cerco gli errori e li correggo, anche riga per riga.</li>
+      <li><b>Rifinisco</b> Aspetto, velocità, telefoni, sicurezza. Poi la metto online.</li>
+    </ol>
+    <h3>Cosa posso costruire</h3>
+    <ul><li>Siti e piattaforme web, anche fuori dagli schemi come questo</li><li>App Android</li><li>Gestionali su misura e automazioni</li><li>Software audio e strumenti interattivi</li></ul>
+    <div class="azioni"><button data-apri="progetti">Prova le app</button><button data-apri="contatti" class="altro">Ho un’idea</button></div>
+  </article>
+  <article data-t="s-android"><img src="img/telefono.jpg" alt="Telefono con un’app aperta, appoggiato su un circuito" width="960" height="400"><h2>App Android</h2><p>Dall’idea al Play Store. Le progetto perché restino veloci anche sui telefoni economici.</p><ul><li>Funzionano anche senza rete e si sincronizzano dopo</li><li>Usano fotocamera, GPS, Bluetooth e notifiche</li><li>Collegate a un pannello web, se ti serve</li></ul></article>
+  <article data-t="s-web"><img src="img/codice.jpg" alt="Codice su uno schermo in primo piano" width="960" height="400"><h2>Piattaforme web</h2><p>Il lavoro di un’azienda in un solo posto, aperto dal browser.</p><ul><li>Gestionali, aree clienti e prenotazioni</li><li>Collegamenti con i programmi che usi già</li><li>Accessi protetti e backup provati</li></ul></article>
+  <article data-t="s-gaming"><img src="img/pc.jpg" alt="Interno di un PC da gaming con raffreddamento a liquido" width="960" height="400"><h2>PC gaming</h2><p>Scelgo i pezzi in base ai giochi e al budget, poi monto, collego e provo tutto sotto carico.</p><ul><li>Compatibilità e ingombri controllati prima di ordinare</li><li>Ventole tarate tra temperatura e silenzio</li><li>Memoria e scheda video ottimizzate</li></ul></article>
+  <article data-t="s-assistenza"><img src="img/raffreddamento.jpg" alt="Raffreddamento di un processore con il logo MV System" width="960" height="400"><h2>Assistenza hardware e software</h2><p>Un sintomo può avere dieci cause. Le escludo una alla volta, senza cambiare pezzi a caso.</p><ul><li>PC lenti, bloccati o che non partono</li><li>Schermate blu, driver e aggiornamenti</li><li>Virus, reti e stampanti</li></ul></article>
+  <article data-t="s-dati"><h2>Recupero dati</h2><p class="avviso">Spegni il dispositivo e non riaccenderlo: ogni accensione può peggiorare il danno.</p><p>Lavoro su una copia del disco, mai sull’originale.</p><ul><li>Hard disk, SSD e chiavette USB</li><li>File cancellati e dischi formattati</li><li>Se il guasto è meccanico serve una camera bianca: te lo dico subito</li></ul></article>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/icone.js"></script>
+<script src="js/sistema.js"></script>
+<script src="js/meteo.js"></script><script src="js/officina.js"></script><script src="js/sito.js"></script>
+<script src="js/app.js"></script>
+<script src="js/purify.min.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/scrittura.js"></script>
+<script src="js/ufficio.js"></script>
+<script src="js/formule.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/fogli.js"></script>
+<script src="js/pptx.js"></script>
+<script src="js/slide.js"></script>
+<script src="js/filtri.js"></script>
+<script src="js/psd.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/dj-motore.js"></script>
+<script src="js/dj-analisi.js"></script>
+<script src="js/dj.js"></script>
+<script src="js/mano.js"></script>
+<script>
+if (!document.documentElement.classList.contains('telefono')) MVOS.avvia();
+else {
+  document.querySelector('#telefono .marchio').innerHTML = ICONE.mv;
+  [['email', 'mailto:', 'Scrivimi'], ['telefono', 'tel:', 'Chiama']].forEach(([k, h, t]) => { if (!MV[k]) return; const a = document.createElement('a'); a.href = h + MV[k].replace(k === 'telefono' ? /[^+\d]/g : /\s/g, ''); a.textContent = `${t}: ${MV[k]}`; document.getElementById('telefono').append(a); });
+}
+</script>
+</body>
+</html>
