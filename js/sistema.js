@@ -62,7 +62,7 @@
   /* ---------- finestre ---------- */
   const setBox = (w, b) => { w.box = b; w.el.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;z-index:${w.z}`; w.onsize?.(); };
   // un'app con "copre" (il sito) quando e' ingrandita e davanti prende tutto lo schermo, anche il posto della barra
-  const copre = w => !!w && w === active && w.app.copre && w.mode === 'max' && !w.min, areaDi = w => copre(w) ? { x: 0, y: 0, w: W(), h: innerHeight } : area4(w.mode);
+  const copre = w => !!w && w === active && !!w.app.copre && w.mode === 'max' && !w.min, areaDi = w => copre(w) ? { x: 0, y: 0, w: W(), h: innerHeight } : area4(w.mode);
   const copri = () => { const c = copre(active); root.classList.toggle('copre', c); $('barra').inert = c; wins.forEach(w => { if (w.app.copre && w.mode === 'max') { const a = areaDi(w); if (a.h !== w.box.h || a.w !== w.box.w) setBox(w, a); } }); };
   const area4 = m => m === 'max' ? { x: 0, y: 0, w: W(), h: H() } : { x: m === 'sx' ? 0 : Math.ceil(W() / 2), y: 0, w: Math.floor(W() / 2), h: H() };
   function mode(w, m) { if (m && !w.mode) w.free = w.box; w.mode = m; w.el.classList.toggle('piena', !!m); w.el.classList.toggle('max', m === 'max'); w.big.setAttribute('aria-label', m === 'max' ? 'Ripristina' : 'Ingrandisci'); setBox(w, m ? areaDi(w) : fit(w.free || w.box)); copri(); save(); }
@@ -73,7 +73,7 @@
   }
   const top = () => [...wins.values()].filter(w => !w.min).sort((a, b) => b.z - a.z)[0] || null;
   function minimize(w, on) { w.min = on; w.el.hidden = on; w.tab.classList.toggle('giu', on); on ? w.sleep?.() : w.onsize?.(); focus(on ? top() : w); save(); }
-  function close(id) { const w = wins.get(id); if (!w) return; if (w.app.addio && !w.addio && !w.min && MVOS.riavvio && navigator.userActivation?.isActive) { w.addio = true; MVOS.riavvio(w.el, () => close(id)); return; } if (w.addio === true) w.addio = 1; w.done?.(); w.el.remove(); w.tab.remove(); wins.delete(id); const t = top(); focus(t); (t ? t.el : node[id] || $('avvio')).focus?.({ preventScroll: true }); save(); }
+  function close(id) { const w = wins.get(id); if (!w) return; if (w.app.addio && w.avvio && !w.addio && !w.min && MVOS.riavvio && navigator.userActivation?.isActive) { w.addio = true; MVOS.riavvio(w.el, () => close(id)); return; } if (w.addio === true) w.addio = 1; w.done?.(); w.el.remove(); w.tab.remove(); wins.delete(id); const t = top(); focus(t); (t ? t.el : node[id] || $('avvio')).focus?.({ preventScroll: true }); save(); }
   const save = () => { try { sessionStorage.setItem('mvos-finestre', JSON.stringify([...wins.values()].sort((a, b) => a.z - b.z).map(w => [w.app.id, w.mode ? w.free : w.box, w.mode, w.min]))); } catch {} };
 
   function open(id, opt = {}) {
@@ -82,7 +82,7 @@
     const e = el('section', 'finestra'), bar = el('header', 'titolo', `${ICONE[app.icona]}<h2></h2><div class="tasti"><button aria-label="Riduci a icona"><svg viewBox="0 0 16 16"><path d="M3 11h10"/></svg></button><button aria-label="Ingrandisci"><svg viewBox="0 0 16 16"><path class="q1" d="M3 3h10v10H3z"/><path class="q2" d="M3 6h7v7H3zM6 6V3h7v7h-3"/></svg></button><button aria-label="Chiudi" class="chiudi"><svg viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button></div>`), body = el('div', 'corpo ' + (app.classe || ''));
     bar.querySelector('h2').textContent = app.titolo || app.nome; e.tabIndex = -1; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', app.titolo || app.nome); e.append(bar, body); const [bMin, bMax, bClose] = bar.querySelectorAll('button'); if (app.copre && intero.possibile) { const bi = el('button', 'tasto-intero'); bi.onclick = () => intero.scambia(); bar.querySelector('.tasti').prepend(bi); intero.segna(bi); }
     const tab = el('button', 'scheda', ICONE[app.icona] + '<span></span>'); tab.lastChild.textContent = app.nome; tab.title = app.nome;
-    w = { app, el: e, tab, body, big: bMax, z: ++z, mode: null, min: false }; wins.set(id, w); area.append(e); $('aperte').append(tab);
+    w = { app, el: e, tab, body, big: bMax, z: ++z, mode: null, min: false, avvio: !!opt.avvio }; wins.set(id, w); area.append(e); $('aperte').append(tab);
     const ww = app.w || 640, hh = app.h || 480, n = count++ % 6; setBox(w, fit(opt.box || { w: ww, h: hh, x: clamp((W() - ww) / 2 + 60 + n * 28 - 56, 0, W() - Math.min(ww, W())), y: clamp((H() - hh) / 2 - 30 + n * 26 - 40, 0, H() - Math.min(hh, H())) }));
     bMin.onclick = () => minimize(w, true); bMax.onclick = () => mode(w, w.mode === 'max' ? null : 'max'); bClose.onclick = () => close(id); tab.onclick = () => active === w && !w.min ? minimize(w, true) : w.min ? minimize(w, false) : focus(w);
     e.addEventListener('pointerdown', () => { hideAll(); if (active !== w) focus(w); }, true);
@@ -156,6 +156,6 @@
   addEventListener('hashchange', fromHash);
   window.MVOS = {
     app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, sfondo: wall, intero, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
-    avvia() { MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} old.filter(o => apps.has(o[0]) && o[0] !== 'chi').forEach(([id, box, m, min]) => open(id, { box, mode: m, min, quiet: true })); if (!fromHash()) open('chi'); root.classList.add('pronto'); }
+    avvia() { MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} old.filter(o => apps.has(o[0]) && o[0] !== 'chi').forEach(([id, box, m, min]) => open(id, { box, mode: m, min, quiet: true })); if (!fromHash()) open('chi', { avvio: true }); root.classList.add('pronto'); }
   };
 }

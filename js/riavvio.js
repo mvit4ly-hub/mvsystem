@@ -1,7 +1,9 @@
 // Quando si chiude il sito: la pagina va in pezzi come un vetro e parte l'avvio di MVSystem OS.
 {
   const { el } = MVOS, calmo = matchMedia('(prefers-reduced-motion: reduce)'), aspetta = ms => new Promise(r => setTimeout(r, ms));
-  let px = null, attivo = false; addEventListener('pointerdown', e => { px = [e.clientX, e.clientY]; }, true); addEventListener('keydown', () => { px = null; }, true);
+  let attivo = false, prima = null;
+  // il colpo arriva ogni volta in un punto a caso, lontano dai bordi e da quello di prima
+  const punto = () => { let p; do p = [.14 + Math.random() * .72, .18 + Math.random() * .64]; while (prima && Math.hypot(p[0] - prima[0], p[1] - prima[1]) < .25); prima = p; return [p[0] * innerWidth, p[1] * innerHeight]; };
 
   /* ---------- fotografia della finestra: un browser non sa fotografare la pagina, quindi la ridisegno su una tela ---------- */
   const colori = /rgba?\([^)]*\)/g, vuoto = c => !c || c === 'transparent' || /,\s*0\)$/.test(c) || /\/\s*0\)$/.test(c);
@@ -54,11 +56,11 @@
 
   /* ---------- avvio ---------- */
   MVOS.riavvio = async (fin, chiudi) => {
-    if (attivo) return; attivo = true; const colpo = px && px[0] >= 0 ? px : [innerWidth / 2, innerHeight / 2]; let foto = null, v = null; const o = el('div', 'riavvio', `<div class="rv-scena"><div class="rv-segno"><svg class="rv-anello" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="112"/><circle class="rv-giro" cx="120" cy="120" r="112" pathLength="100"/></svg>${SEGNO}</div><h2>${[...'MVSYSTEM OS'].map((l, i) => `<span style="--i:${i}">${l === ' ' ? '&nbsp;' : l}</span>`).join('')}</h2><div class="rv-riga" role="status">Avvio di MVSystem OS</div></div><canvas></canvas><p class="rv-salta">Un clic per saltare</p>`); o.querySelectorAll('.segno path').forEach(p => p.setAttribute('pathLength', '1'));
+    if (attivo) return; attivo = true; const colpo = punto(); MVOS.suonoVetro?.sveglia(); let foto = null, v = null; const o = el('div', 'riavvio', `<div class="rv-scena"><div class="rv-segno"><svg class="rv-anello" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="112"/><circle class="rv-giro" cx="120" cy="120" r="112" pathLength="100"/></svg>${SEGNO}</div><h2>${[...'MVSYSTEM OS'].map((l, i) => `<span style="--i:${i}">${l === ' ' ? '&nbsp;' : l}</span>`).join('')}</h2><div class="rv-riga" role="status">Avvio di MVSystem OS</div></div><canvas></canvas><p class="rv-salta">Un clic per saltare</p>`); o.querySelectorAll('.segno path').forEach(p => p.setAttribute('pathLength', '1'));
     const tela = o.querySelector('canvas'), riga = o.querySelector('.rv-riga'), giro = o.querySelector('.rv-giro'); let salta = false, sveglia = null; const via = e => { if (e.type === 'keydown' && /^(Shift|Control|Alt|Meta|Tab|F\d+)$/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); salta = true; sveglia?.(); }, pausa = ms => salta ? Promise.resolve() : Promise.race([aspetta(ms), new Promise(r => { sveglia = r; })]);
     if (!calmo.matches) { try { foto = await fotografa(fin, true); foto.getContext('2d').getImageData(0, 0, 1, 1); } catch { try { foto = await fotografa(fin, false); } catch { foto = null; } } }
-    document.body.append(o); try { if (foto) v = vetro(tela, foto, colpo); } catch (e) { console.warn('vetro', e); } if (v) v.disegna(0); else tela.remove(); chiudi();
-    if (v) { const t0 = performance.now(); let rotto = false; await new Promise(fatto => { const f = t => { const s = (t - t0) / 1000; if (s > 1.25 && !rotto) { rotto = true; o.classList.add('rv-via'); fatto(); } if (s > 2.95 || salta) { v.fine(); tela.remove(); fatto(); return; } v.disegna(s < .42 ? Math.max(0, s) : .42 + (s - .42) * .68); /* le schegge volano un po' al rallentatore */ requestAnimationFrame(f); }; requestAnimationFrame(f); }); }
+    document.body.append(o); try { if (foto) v = vetro(tela, foto, colpo); } catch (e) { console.warn('vetro', e); } if (v) v.disegna(0); else tela.remove(); chiudi(); if (v) MVOS.suonoVetro?.parti(colpo[0] / innerWidth);
+    if (v) { const t0 = performance.now(); let rotto = false; await new Promise(fatto => { const f = t => { const s = (t - t0) / 1000; if (s > 1.25 && !rotto) { rotto = true; o.classList.add('rv-via'); fatto(); } if (s > 2.95 || salta) { if (salta) MVOS.suonoVetro?.zitto(); v.fine(); tela.remove(); fatto(); return; } v.disegna(s < .42 ? Math.max(0, s) : .42 + (s - .42) * .68); /* le schegge volano un po' al rallentatore */ requestAnimationFrame(f); }; requestAnimationFrame(f); }); }
     o.classList.add('rv-via'); setTimeout(() => { if (!attivo) return; o.addEventListener('pointerdown', via); addEventListener('keydown', via, true); }, 300);
     // passi veri: caratteri, immagine di sfondo, icone
     const sf = getComputedStyle(document.getElementById('scrivania')).backgroundImage.match(/url\("?([^")]+)"?\)/), passi = [['Avvio di MVSystem OS', () => document.fonts?.ready, 900], [`Carico ${MVOS.apps.size} app`, null, 620], ['Preparo la scrivania', () => sf && carica(sf[1]), 620], [MVOS.meteo?.acceso ? 'Guardo che tempo fa' : 'Metto in ordine le icone', null, 560], ['Tutto pronto', null, 420]];
@@ -66,5 +68,5 @@
     removeEventListener('keydown', via, true); o.classList.add('rv-fine'); if (!calmo.matches) { document.querySelectorAll('.icona').forEach((n, i) => [...n.children].forEach(c => c.animate([{ opacity: 0, transform: 'translateY(26px) scale(.5)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 120 + i * 34, easing: 'cubic-bezier(.2,.9,.25,1.25)', fill: 'backwards' }))); document.querySelector('.meteo')?.animate([{ opacity: 0, transform: 'translateX(70px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 380, easing: 'cubic-bezier(.2,.85,.25,1)', fill: 'backwards' }); }
     await aspetta(calmo.matches ? 60 : 620); o.remove(); attivo = false;
   };
-  MVOS.riavvio.prova = { fotografa, vetro };
+  MVOS.riavvio.prova = { fotografa, vetro, punto };
 }
