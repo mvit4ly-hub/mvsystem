@@ -155,12 +155,12 @@
   campi().forEach(c => { c.oninput = () => { campi().forEach(x => { if (x !== c) x.value = c.value; }); list(c.value); }; c.onkeydown = e => { if (e.key === 'Enter' && e.target.value.trim()) $('elenco').querySelector('button')?.click(); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); $('elenco').querySelector('button')?.focus(); } }; });
   $('ordina').onclick = () => { tidy(); hideAll(); };
   $('mostra').onclick = () => { hideAll(); const v = [...wins.values()].filter(w => w.scriv === qui), down = v.some(w => !w.min); v.sort((a, b) => a.z - b.z).forEach(w => minimize(w, down)); };
-  const tick = () => { const d = new Date(); $('ora').innerHTML = `<b>${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</b><span>${d.toLocaleDateString('it-IT')}</span>`; }; tick(); setInterval(tick, 5000);
+  const tick = () => { const d = new Date(); $('ora').innerHTML = `<b>${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', ...(store.get('secondi', false) && { second: '2-digit' }) })}</b><span>${d.toLocaleDateString('it-IT')}</span>`; }; tick(); setInterval(tick, 1000);
   let month = null; const cal = () => { const y = month.getFullYear(), m = month.getMonth(), off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), now = new Date(), c = $('calendario'); c.innerHTML = `<div class="mese"><button aria-label="Mese precedente">‹</button><b>${month.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}</b><button aria-label="Mese successivo">›</button></div><div class="giorni">${['lu', 'ma', 'me', 'gi', 've', 'sa', 'do'].map(g => `<span class="g">${g}</span>`).join('')}${'<span></span>'.repeat(off)}${Array.from({ length: n }, (_, i) => `<span${now.getFullYear() === y && now.getMonth() === m && now.getDate() === i + 1 ? ' class="oggi"' : ''}>${i + 1}</span>`).join('')}</div>`; const [a, b] = c.querySelectorAll('button'); a.onclick = () => { month = new Date(y, m - 1, 1); cal(); }; b.onclick = () => { month = new Date(y, m + 1, 1); cal(); }; };
   $('ora').onclick = () => { const on = $('calendario').hidden; hideAll(); if (on) { month = new Date(); cal(); $('calendario').hidden = false; } };
   desk.addEventListener('contextmenu', ev => {
     const mt = MVOS.meteo; if (ev.target.closest('.meteo a,.meteo input')) return; ev.preventDefault(); hideAll(); if (ev.target.closest('.meteo')) return contesto([['Cambia città', mt.scegli], ['Aggiorna il meteo', mt.aggiorna], ['Nascondi il meteo', () => mt.accendi(false)]], ev); const ic = ev.target.closest('.icona'), a = ic && shown().find(x => node[x.id] === ic);
-    contesto(a ? [['Apri', () => open(a.id)], ['Togli dal desktop', () => togliIcona(a.id)]] : [['Cambia sfondo', () => open('impostazioni')], ['Riordina le icone', tidy], [mt.acceso ? 'Nascondi il meteo' : 'Mostra il meteo', () => mt.accendi(!mt.acceso)]], ev);
+    contesto(a ? [['Apri', () => open(a.id)], ['Togli dal desktop', () => togliIcona(a.id)]] : [['Cambia sfondo', () => open('impostazioni', { arg: 'sfondo' })], ['Riordina le icone', tidy], [mt.acceso ? 'Nascondi il meteo' : 'Mostra il meteo', () => mt.accendi(!mt.acceso)]], ev);
   });
   function contesto(items, ev) {
     const m = $('contesto');
@@ -188,7 +188,7 @@
   const fromHash = () => { const id = location.hash.slice(1); if (apps.has(id)) { open(id); return true; } };
   addEventListener('hashchange', fromHash);
   window.MVOS = {
-    app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, via, sfondo: wall, intero, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
+    app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, via, sfondo: wall, intero, ordina: tidy, orologio: () => tick(), suScrivania: { ha: id => apps.has(id) && suDesk(apps.get(id)), mostra: (id, on) => on ? mettiIcona(id) : togliIcona(id) }, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
     avvia() {
       const ord = window.MV.ordine, sito = [...apps.values()].find(a => a.addio); // un'app con "addio" si apre da sola all'avvio e copre tutto: e' il sito
       if (ord) { const l = [...apps], p = k => { const i = ord.indexOf(k); return i < 0 ? 1e3 : i; }; l.sort((a, b) => p(a[0]) - p(b[0])); apps.clear(); l.forEach(([k, v]) => apps.set(k, v)); }

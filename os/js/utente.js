@@ -16,5 +16,5 @@
       });
     }
   };
-  document.getElementById('chi-sei').onclick = () => MVOS.apri('impostazioni'); mostra();
+  document.getElementById('chi-sei').onclick = () => MVOS.apri('impostazioni', { arg: 'account' }); mostra();
 }

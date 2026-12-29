@@ -63,7 +63,7 @@
     o.classList.add('rv-via');
     // passi veri: caratteri, immagine di sfondo, icone
     const sf = getComputedStyle(document.getElementById('scrivania')).backgroundImage.match(/url\("?([^")]+)"?\)/), passi = [['Avvio di MVSystem OS', () => document.fonts?.ready, 900], [`Carico ${MVOS.apps.size} app`, null, 620], ['Preparo la scrivania', () => sf && carica(sf[1]), 620], [MVOS.meteo?.acceso ? 'Guardo che tempo fa' : 'Metto in ordine le icone', null, 560], [MVOS.utente?.nome ? `Ciao, ${MVOS.utente.nome}` : 'Tutto pronto', null, MVOS.utente?.nome ? 650 : 420]];
-    for (let i = 0; i < passi.length; i++) { if (i === passi.length - 1 && MVOS.radio && !MVOS.radio.accesa) MVOS.radio.accendi(); /* la musica parte insieme al sistema */ riga.textContent = passi[i][0]; giro.style.strokeDashoffset = 100 - (i + 1) / passi.length * 100; await Promise.all([aspetta(calmo.matches ? 200 : passi[i][2]), Promise.race([passi[i][1]?.(), aspetta(1500)])]); }
+    for (let i = 0; i < passi.length; i++) { if (i === passi.length - 1 && MVOS.radio && !MVOS.radio.accesa && MVOS.store.get('radio-avvio', true)) MVOS.radio.accendi(); /* la musica parte insieme al sistema */ riga.textContent = passi[i][0]; giro.style.strokeDashoffset = 100 - (i + 1) / passi.length * 100; await Promise.all([aspetta(calmo.matches ? 200 : passi[i][2]), Promise.race([passi[i][1]?.(), aspetta(1500)])]); }
     if (MVOS.utente && !MVOS.utente.nome) { // la prima volta si sceglie il nome utente
       removeEventListener('keydown', fermo, true); o.removeEventListener('pointerdown', fermo); await MVOS.utente.chiedi(o); addEventListener('keydown', fermo, true); o.addEventListener('pointerdown', fermo); riga.textContent = `Ciao, ${MVOS.utente.nome}`; await aspetta(calmo.matches ? 200 : 750);
     }

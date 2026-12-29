@@ -48,5 +48,5 @@
   }
   const nascondi = () => { box?.remove(); box = null; cerca = false; clearInterval(timer); MVOS.disponi?.(); };
   addEventListener('resize', () => requestAnimationFrame(posa));
-  MVOS.meteo = { get acceso() { return !!box; }, accendi(on) { store.set('meteo', on); on ? mostra() : nascondi(); }, avvia() { if (store.get('meteo', true)) mostra(); }, aggiorna: () => carica(true), scegli: () => box && scegli(), posto: () => box?.getBoundingClientRect(), CITTA };
+  MVOS.meteo = { get citta() { return luogo(); }, set citta(c) { store.set('meteo-citta', { n: c.n, lat: c.lat, lon: c.lon }); dati = null; stato = ''; cerca = false; if (box) { disegna(); carica(true); } }, get acceso() { return !!box; }, accendi(on) { store.set('meteo', on); on ? mostra() : nascondi(); }, avvia() { if (store.get('meteo', true)) mostra(); }, aggiorna: () => carica(true), scegli: () => box && scegli(), posto: () => box?.getBoundingClientRect(), CITTA };
 }
