@@ -1,7 +1,8 @@
 // La scena del PC da gaming: i pezzi veri arrivano da pc.bin, il dissipatore ad aria e' costruito qui.
 import * as T from './libreria.js';
-import { creaScena, scatola, tubo, arrot, qui } from './motore.js';
-export const crea = (tela, opz) => creaScena(tela, opz, async () => {
+import { qui } from './motore.js';
+import { scatola, tubo, arrot } from './attrezzi.js';
+export default async () => {
   const [man, buf, tScheda] = await Promise.all([fetch(qui + 'pc.json').then(r => r.json()), fetch(qui + 'pc.bin').then(r => { if (!r.ok) throw new Error('pc.bin'); return r.arrayBuffer(); }), new T.TextureLoader().loadAsync(qui + 'scheda.jpg')]);
   /* raffreddamento ad aria: al posto di pompa, tubi, radiatore e serbatoio un dissipatore con tubi di rame, lamelle e ventola RGB rivolta verso il vetro */
   const CX = -.92, CZ = 3.45, LED = 'ledB';
@@ -14,4 +15,4 @@ export const crea = (tela, opz) => creaScena(tela, opz, async () => {
   man.gruppi.forEach(d => { if (/^va/.test(d.nome)) d.mat[14] = 4.61; }); // senza radiatore le ventole in alto si attaccano al tetto
   for (const [nome, t0, dur, da, rot] of [['dbase', 74, 20, [-7, -8, 3], [0, 160, 0]], ['dlam', 82, 20, [2, -9, 6], [70, 0, 90]], ['vdiss', 98, 18, [-5, -8, 4], [0, 0, 260]], ['dcap', 108, 14, [3, -8, 2], [0, 180, 0]]]) { man.tempi.push([nome, t0, dur, da, rot]); man.gruppi.push(nome === 'vdiss' ? { nome, usa: 'casse', led: 'ledY', mat: [.73, 0, 0, 0, 0, 0, .73, 0, 0, -.73, 0, 0, CX, -.21, CZ, 1] } : { nome, pezzi: [], rotori: [], ln: 0, fai: DISS[nome] }); }
   return { man, buf, tScheda, accende: 132, fine: 160 };
-});
+};
