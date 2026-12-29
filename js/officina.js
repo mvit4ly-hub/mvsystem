@@ -69,7 +69,7 @@ MVOS.officina = (box, calmo) => {
     let att = 0; righe.forEach((r, j) => { const [a, b] = A.l[j], tl = ATTI[i][1][j].length, c = Math.floor(lim((t - a) / (b - a)) * tl); if (t >= a) att = j; if (r.c !== c || r.i !== i) { r.c = c; r.i = i; r.lastChild.style.width = c + 'ch'; r.classList.toggle('vuota', t < a && j > 0); } }); righe.forEach((r, j) => r.classList.toggle('ora', j === att)); const st = t < A.l[4][1] ? `riga ${att + 1} di 5` : 'pronto'; if (stato.textContent !== st) stato.textContent = st;
   }
   function giro(ora) { raf = requestAnimationFrame(giro); const d = ora - prec; if (d < 30) return; prec = ora; t = (t + Math.min(.1, d / 1000)) % tot; if (W) disegna(); }
-  const misura = () => { W = tela.clientWidth; H = tela.clientHeight; D = Math.min(2, devicePixelRatio || 1); tela.width = W * D; tela.height = H * D; S = Math.min(W / 446, (H - 26) / 300); if (W) disegna(); }, ro = new ResizeObserver(misura); ro.observe(tela);
+  const misura = () => { W = tela.clientWidth; H = tela.clientHeight; D = Math.min(2, (devicePixelRatio || 1) * (+box.closest('.finestra')?.style.zoom || 1)); tela.width = W * D; tela.height = H * D; S = Math.min(W / 446, (H - 26) / 300); if (W) disegna(); }, ro = new ResizeObserver(misura); ro.observe(tela);
   if (calmo) t = T[0].a - 1; misura();
   return { viva(on) { on = on && !calmo; if (on === viva) return; viva = on; if (on) { prec = performance.now(); raf = requestAnimationFrame(giro); } else cancelAnimationFrame(raf); }, tempo(x) { t = x; disegna(); }, get t() { return t; }, T, tot, fine() { cancelAnimationFrame(raf); viva = false; ro.disconnect(); } };
 };

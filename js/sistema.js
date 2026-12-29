@@ -60,7 +60,9 @@
   });
 
   /* ---------- finestre ---------- */
-  const setBox = (w, b) => { w.box = b; w.el.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;z-index:${w.z}`; w.onsize?.(); };
+  // sugli schermi oltre 1080 (2K, 4K) solo il sito a tutto schermo si ingrandisce in proporzione, come se fosse a 1080; il sistema usa la risoluzione vera
+  const scalaDi = w => w.app.addio && w.mode === 'max' && CSS.supports('zoom', '2') ? Math.max(1, Math.min(innerWidth / 1920, innerHeight / 940)) : 1;
+  const setBox = (w, b) => { w.box = b; const f = w.scala = scalaDi(w); w.el.style.cssText = `left:${b.x / f}px;top:${b.y / f}px;width:${b.w / f}px;height:${b.h / f}px;z-index:${w.z}${f > 1 ? `;zoom:${f}` : ''}`; w.onsize?.(); };
   // un'app con "copre" (il sito) quando e' ingrandita e davanti prende tutto lo schermo, anche il posto della barra
   const copre = w => !!w && w === active && !!w.app.copre && w.mode === 'max' && !w.min, areaDi = w => copre(w) ? { x: 0, y: 0, w: W(), h: innerHeight } : area4(w.mode);
   const copri = () => { const c = copre(active); root.classList.toggle('copre', c); $('barra').inert = c; wins.forEach(w => { if (w.app.copre && w.mode === 'max') { const a = areaDi(w); if (a.h !== w.box.h || a.w !== w.box.w) setBox(w, a); } }); };
