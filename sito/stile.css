@@ -75,6 +75,6 @@
 @keyframes at-gira{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}@keyframes at-gira2{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(-360deg)}}@keyframes at-apre{to{scale:2.6;opacity:0}}
 .nastro section[inert] .at-cubo,.nastro section[inert] .at-dentro{animation-play-state:paused}
 @container sito (max-width:900px){.scena-pc{opacity:.3}.attesa{display:none}}
-/* elenco della prima pagina, con i punti come nella seconda */
-.sito .punti{margin:22px 0 28px}.sito .punti li{padding:6px 0 6px 28px;font-size:clamp(18px,1.6cqw,23px);line-height:1.4}.sito .punti .stacco{margin-top:20px}.sito .punti li::before{left:0;top:calc(6px + .7em - 5px);width:10px;height:10px;border-radius:50%;clip-path:none;background:var(--giallo)}.horror .sito .punti li::before{background:#e0202b!important}
+/* elenchi della prima e della seconda pagina, con le stesse freccette dei servizi */
+.sito .punti{margin:22px 0 28px}.sito .punti li{padding:6px 0 6px 28px;font-size:clamp(18px,1.6cqw,23px);line-height:1.4}.sito .punti .stacco{margin-top:20px}.sito .punti li::before{top:calc(6px + .7em - 5px)}
 .sito .lingue li{font-size:clamp(17px,1.35cqw,20px)}.sito .lingue b{font-weight:680;color:#ffd01a}.horror .sito .lingue b{color:#ff6a5e}
