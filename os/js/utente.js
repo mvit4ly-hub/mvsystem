@@ -9,10 +9,10 @@
     // o = la schermata di avvio: il modulo prende il posto della scritta e si va avanti solo con un nome
     chiedi(o) {
       return new Promise(fatto => {
-        const altri = [...document.body.children].filter(e => e !== o && !e.inert), f = el('form', 'ut-modulo', '<label class="ut-titolo" for="ut-nome">Scegli il tuo nome utente</label><div class="ut-riga"><input id="ut-nome" maxlength="24" placeholder="Nome" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ut-nota"><button>Entra</button></div><p id="ut-nota" role="status">Resta salvato solo in questo browser.</p>'); f.noValidate = true;
+        const altri = [...document.body.children].filter(e => e !== o && !e.inert), f = el('form', 'ut-modulo', '<label class="ut-titolo" for="ut-nome">Scegli il tuo nome utente</label><div class="ut-riga"><input id="ut-nome" maxlength="24" placeholder="Nome" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ut-nota"><button>Entra</button></div><p id="ut-nota" role="status">Resta salvato solo in questo browser.</p>' + (MVOS.intero.possibile ? '<p class="ut-intero">Per una migliore esperienza si avvia la modalità a schermo intero.<br>Puoi disattivarla premendo il tasto Esc.</p>' : '')); f.noValidate = true;
         const i = f.querySelector('input'), p = f.querySelector('p'); altri.forEach(e => { e.inert = true; }); o.classList.add('ut-chiede'); o.querySelector('.rv-scena').append(f); i.focus({ preventScroll: true });
         const ferma = e => e.stopPropagation(); f.addEventListener('keydown', ferma); i.oninput = () => { if (f.classList.contains('ut-no')) { f.classList.remove('ut-no'); p.textContent = 'Resta salvato solo in questo browser.'; } };
-        f.onsubmit = e => { e.preventDefault(); if (!U.cambia(i.value)) { f.classList.remove('ut-no'); void f.offsetWidth; f.classList.add('ut-no'); p.textContent = 'Scrivi un nome per entrare.'; i.focus(); return; } altri.forEach(x => { x.inert = false; }); f.remove(); o.classList.remove('ut-chiede'); fatto(nome); };
+        f.onsubmit = e => { e.preventDefault(); if (!U.cambia(i.value)) { f.classList.remove('ut-no'); void f.offsetWidth; f.classList.add('ut-no'); p.textContent = 'Scrivi un nome per entrare.'; i.focus(); return; } if (MVOS.intero.possibile && !document.fullscreenElement) MVOS.intero.scambia(); /* il browser lo permette solo subito dopo il clic su Entra */ altri.forEach(x => { x.inert = false; }); f.remove(); o.classList.remove('ut-chiede'); fatto(nome); };
       });
     }
   };
