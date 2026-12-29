@@ -65,7 +65,7 @@
 
   /* ---------- il tema sulla finestra del sito ---------- */
   let caricate = false; const carica = () => { if (caricate) return; caricate = true; Object.keys(ARMI).forEach(n => ['', '-o'].forEach(s => { const i = new Image(); i.src = `img/h/${n}${s}.webp`; i.decode?.().catch(() => {}); })); };
-  MVOS.horror = { get acceso() { return store.get('horror', true); }, monta(b, w, sez) {
+  MVOS.horror = { get acceso() { return store.get('horror-concept', false); }, monta(b, w, sez) {
     let on = false, gone = false, pag = -1, t = 0, tLuce = 0, drone = null, mx = 68, my = 46, mosso = 0, lato = 0, mazzo = []; const piantati = new Set();
     const btn = el('button', 'tasto-horror', 'Horror Concept'), velo = el('div', 'hr-velo', '<i></i><canvas class="hr-sangue"></canvas><div class="hr-vetro"></div>'), vetro = velo.querySelector('.hr-vetro'), sg = sangue(velo.querySelector('.hr-sangue')); velo.setAttribute('aria-hidden', 'true'); w.el.querySelector('.tasti').prepend(btn);
     const visibile = () => on && !gone && !w.min && !w.el.hidden && !document.hidden && !document.querySelector('.riavvio'), nota = el('div', 'hr-nota'); nota.textContent = 'Attenzione: tema horror, con sangue, colpi improvvisi e suoni forti. Per spegnerlo premi “Horror Concept” in alto a destra.';
@@ -94,7 +94,7 @@
     const pagina = i => { pag = i; clearTimeout(t); if (!on || calmo.matches || piantati.size >= MASSIMO) return; if (!sorte.has(i)) { const si = aVuoto > 1 || Math.random() < .5; aVuoto = si ? 0 : aVuoto + 1; sorte.set(i, si ? 'arriva' : 'niente'); } if (sorte.get(i) === 'arriva') tenta(i ? caso(1500, 4000) : 4500); };
     function luce() { clearTimeout(tLuce); if (!on || gone) return; if (visibile() && !calmo.matches) { if (performance.now() - mosso > 3500) { const n = performance.now() / 1000; torcia(66 + Math.sin(n * .5) * 13, 48 + Math.sin(n * .83) * 15); } if (Math.random() < .035) { b.style.setProperty('--luce', caso(.45, .8).toFixed(2)); lato = 3; } else if (lato && !--lato) b.style.setProperty('--luce', 1); } tLuce = setTimeout(luce, 110); }
     const metti = v => { on = v; w.el.classList.toggle('horror', v); btn.setAttribute('aria-pressed', v); btn.title = v ? 'Spegni il tema horror' : 'Accendi il tema horror';  clearTimeout(t); clearTimeout(tLuce); if (v) { carica(); velo.style.setProperty('--grana', `url(${fuGrana()})`); b.append(velo); sez[0].querySelector('.cont .fai')?.after(nota); torcia(mx, my); luce(); if (pag >= 0) pagina(pag); } else { drone?.fine(); drone = null; sg.fine(); piantati.clear(); sorte.clear(); aVuoto = 0; vetro.replaceChildren(); velo.remove(); nota.remove(); } };
-    btn.onclick = () => { store.set('horror', !on); metti(!on); }; metti(MVOS.horror.acceso); MVOS.horror.prova = (n, ...a) => { lancia(n, ...a); }; MVOS.horror.colpisci = colpisci; MVOS.horror.ferma = () => clearTimeout(t);
+    btn.onclick = () => { store.set('horror-concept', !on); metti(!on); }; metti(MVOS.horror.acceso); MVOS.horror.prova = (n, ...a) => { lancia(n, ...a); }; MVOS.horror.colpisci = colpisci; MVOS.horror.ferma = () => clearTimeout(t);
     return { pagina, fine() { gone = true; clearTimeout(t); clearTimeout(tLuce); sg.fine(); drone?.fine(); drone = null; } };
   } };
 }
