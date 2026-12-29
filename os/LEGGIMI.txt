@@ -1,1 +1,1 @@
-Copia di mvsystem-os, versione f1d179d. Non modificare qui: si cambia in mvsystem-os e poi si lancia strumenti/aggiorna.py
+Copia di mvsystem-os, versione 3be90a0. Non modificare qui: si cambia in mvsystem-os e poi si lancia strumenti/aggiorna.py
