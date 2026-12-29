@@ -71,4 +71,5 @@
     await aspetta(calmo.matches ? 60 : 620); removeEventListener('keydown', fermo, true); o.remove(); attivo = false;
   };
   MVOS.riavvio.prova = { fotografa, vetro, punto };
+  setTimeout(() => { new Image().src = MVOS.via('img/fondo.webp'); }, 2500); // lo sfondo dell'avvio si scarica prima che serva
 }
