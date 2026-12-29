@@ -78,5 +78,5 @@
 /* pagina PC gaming: il PC che si monta */
 .scena-pc{position:absolute;inset:0;transform:translateX(calc(var(--o)*9%));background:linear-gradient(#050f22 48%,#06285c 60%,#041a3e 72%,#030d1f)}.scena-pc>*{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;aspect-ratio:16/9;object-fit:cover;opacity:0;-webkit-mask-image:linear-gradient(90deg,#0000,#000 26%);mask-image:linear-gradient(90deg,#0000,#000 26%)}.scena-pc canvas{width:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none;transition:opacity .5s}.scena-pc.tre canvas,.scena-pc.fermo img{opacity:1}
 .pc-tasti{position:absolute;z-index:3;right:clamp(16px,3cqw,44px);bottom:20px;display:flex;gap:8px}.pc-tasti button{min-height:38px;border:0;border-radius:6px;background:#03142bb3;color:#dbe8f7;padding:0 14px;font-size:15px}.pc-tasti button:hover{background:var(--blu);color:#fff}.scena-pc.fermo~.pc-tasti{display:none}
-.horror .scena-pc{filter:grayscale(1) brightness(.62) sepia(1) hue-rotate(-56deg) saturate(4.6) contrast(1.1)}.horror .pc-tasti button:hover{background:#a3121a}
+.horror .scena-pc{filter:grayscale(1) brightness(.85) sepia(1) hue-rotate(-56deg) saturate(4.6) contrast(1.1)}.horror .pc-tasti button:hover{background:#a3121a}
 @container sito (max-width:900px){.scena-pc{opacity:.3}}
