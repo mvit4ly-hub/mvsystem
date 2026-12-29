@@ -11,7 +11,7 @@
 <style>html{background:#03102a}.carica body{background:#03102a!important}.carica body>*{opacity:0!important}.carica *{transition:none!important}</style>
 <link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8b3e521e">
+<link rel="stylesheet" href="style.css?v=3edfff4a">
 <script>
 // Telefono = si usa col dito e ha lo schermo piccolo: vede solo l'avviso. Computer e tablet aprono il sistema.
 if (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600) document.documentElement.classList.add('telefono');
@@ -27,6 +27,7 @@ else { document.documentElement.classList.add('carica'); setTimeout(() => docume
 <div id="panorama" hidden role="dialog" aria-label="Vista dei desktop"></div>
 <div id="cartello" hidden role="status"></div>
 <div id="menu" hidden role="dialog" aria-label="Menu di MVSystem OS">
+  <label id="ricerca-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="cerca-menu" type="search" placeholder="Cerca app e servizi" aria-label="Cerca app e servizi" autocomplete="off" spellcheck="false"></label>
   <div id="elenco"></div>
   <div class="piede"><button id="chi-sei"><i aria-hidden="true"></i><span></span></button><button id="ordina">Riordina le icone</button></div>
 </div>
@@ -77,7 +78,7 @@ else { document.documentElement.classList.add('carica'); setTimeout(() => docume
 
 <script src="js/config.js?v=05c8a458"></script>
 <script src="js/icone.js?v=43af51c6"></script>
-<script src="js/sistema.js?v=918acf58"></script>
+<script src="js/sistema.js?v=abfe2b03"></script>
 <script src="js/meteo.js?v=9683fea0"></script><script src="js/officina.js?v=a7e15698"></script><script src="js/programmi.js?v=1fc4023a"></script><script src="js/horror.js?v=8fa2f5e0"></script><script src="js/sito.js?v=9f69def8"></script>
 <script src="js/app.js?v=d975802d"></script>
 <script src="js/purify.min.js?v=f09e170e"></script>
