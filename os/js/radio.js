@@ -1,7 +1,7 @@
-// MVSystem Radio: il lettore sta nella barra in basso e continua anche quando le finestre si chiudono.
+// MILIS WEB RADIO: il lettore sta nella barra in basso e continua anche quando le finestre si chiudono.
 // Con l'indirizzo del server (js/config.js) trasmette dal PC di casa; a PC spento la radio non e' in onda e riparte da sola quando il server torna. Nel sito non ci sono brani.
 {
-  const { el, store } = MVOS, C = Object.assign({ nome: 'MVSystem Radio', server: '' }, window.MV.radio);
+  const { el, store } = MVOS, C = Object.assign({ nome: 'MILIS WEB RADIO', server: '' }, window.MV.radio);
   // prova privata: aprendo il sito con ?radio=https://nome.ts.net quel server vale solo in questo browser; ?radio=no lo toglie
   const PRIVATO = /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.ts\.net\/?$/i; let privata = false; try { const u = new URL(location.href), r = u.searchParams.get('radio'); if (r !== null) { store.set('radio-prova', PRIVATO.test(r) ? r : ''); u.searchParams.delete('radio'); history.replaceState(history.state, '', u); } } catch { /* indirizzo non leggibile */ }
   { const r = store.get('radio-prova', ''); if (r && PRIVATO.test(r)) { privata = r.replace(/\/+$/, '') !== (C.server || '').replace(/\/+$/, ''); C.server = r; } }
@@ -12,7 +12,7 @@
   const dati = { b: new Float32Array(64), o: new Uint8Array(1024).fill(128), k: 0, viaggio: 0 };
 
   /* ---------- cosa va in onda ---------- */
-  async function chiedi() { const r = await fetch(SERVER + '/stato.json', { cache: 'no-store', signal: AbortSignal.timeout(4000) }); if (!r.ok) throw new Error(r.status); return r.json(); }
+  async function chiedi() { const r = await fetch(SERVER + '/stato.json', { cache: 'no-store', signal: AbortSignal.timeout(4000) }); if (!r.ok) throw new Error(r.status); const s = await r.json(); if (s.titolo === s.nome) s.titolo = C.nome; s.nome = C.nome; return s; /* il nome lo decide il sito, anche se sul PC della radio c'e' scritto quello vecchio */ }
   async function aggiorna() { clearTimeout(tChiedi); if (!acceso || fonte !== 'server') return; const g = giro; let s = null; try { s = await chiedi(); } catch { /* ci pensa l'audio */ } if (g !== giro) return; if (s) { info = s; preso = Date.now(); mostra(); } const resta = s?.durata ? (s.durata - s.trascorsi) * 1000 + 600 : 1e4; tChiedi = setTimeout(aggiorna, Math.max(1500, Math.min(1e4, resta))); }
   const passati = () => !info ? 0 : fonte === 'server' ? info.trascorsi + (Date.now() - preso) / 1000 : a?.currentTime || 0;
 

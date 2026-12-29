@@ -2,7 +2,7 @@
 window.MV = {
   // La radio. In "server" va l'indirizzo https del programma radio.js che gira sul tuo PC, per esempio 'https://pc.nome.ts.net'.
   // Vuoto, o a PC spento, la radio risulta "Non in onda".
-  radio: { nome: 'MVSystem Radio', server: 'https://desktop-pu1n8ff.tail2a75af.ts.net' },
+  radio: { nome: 'MILIS WEB RADIO', server: 'https://desktop-pu1n8ff.tail2a75af.ts.net' },
   // Le app Android mostrate dentro l'app "Telefono", nella loro versione web. Per aggiungerne una copia il blocco tra { }.
   // url: indirizzo https della versione web, o una cartella dentro telefono/. apk e store: indirizzi https, facoltativi.
   appTelefono: [
