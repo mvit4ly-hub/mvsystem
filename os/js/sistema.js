@@ -2,6 +2,7 @@
 {
   const $ = id => document.getElementById(id), root = document.documentElement, clamp = (v, a, b) => Math.min(Math.max(a, b), Math.max(a, v));
   const store = { get(k, d) { try { const v = localStorage.getItem('mvos-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('mvos-' + k, JSON.stringify(v)); } catch {} } };
+  const RADICE = window.MV_RADICE || '', via = p => /^(img|telefono|mani)\//.test(p) ? RADICE + p : p; // dove stanno i file del sistema, se la pagina e' in un'altra cartella
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
   const apps = new Map(), wins = new Map(), desk = $('scrivania'), area = $('finestre'), BAR = 56;
   const W = () => innerWidth, H = () => innerHeight - BAR;
@@ -180,14 +181,17 @@
   }
 
   /* ---------- sfondo ---------- */
-  const SF = { logo: 'url(img/sfondo-logo.jpg)', pc: 'url(img/sfondo-pc.jpg)', blu: 'none', giallo: 'none' };
-  function wall(v) { if (v !== undefined) store.set('sfondo', v); v = store.get('sfondo', 'logo'); const own = typeof v === 'string' && /^data:image\/|^img\//.test(v); desk.style.backgroundImage = own ? `url("${v.replace(/["\\]/g, '')}")` : SF[v] || SF.logo; desk.dataset.sfondo = own ? 'foto' : v; }
+  const SF = { logo: `url(${via('img/sfondo-logo.jpg')})`, pc: `url(${via('img/sfondo-pc.jpg')})`, blu: 'none', giallo: 'none' };
+  function wall(v) { if (v !== undefined) store.set('sfondo', v); v = store.get('sfondo', 'logo'); const own = typeof v === 'string' && /^data:image\/|^(sito\/)?img\//.test(v); desk.style.backgroundImage = own ? `url("${via(v).replace(/["\\]/g, '')}")` : SF[v] || SF.logo; desk.dataset.sfondo = own ? 'foto' : v; }
 
   let rs = 0; addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(() => { layout(); wins.forEach(w => { setBox(w, w.mode ? areaDi(w) : fit(w.box)); }); }); });
   const fromHash = () => { const id = location.hash.slice(1); if (apps.has(id)) { open(id); return true; } };
   addEventListener('hashchange', fromHash);
   window.MVOS = {
-    app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, sfondo: wall, intero, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
-    avvia() { MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} try { const n = JSON.parse(sessionStorage.getItem('mvos-desktop')); if (Array.isArray(n)) n.slice(0, MASSIMO).forEach((t, i) => i ? scrivanie.push({ nome: String(t) }) : (scrivanie[0].nome = String(t))); } catch {} segnaQui(); old.filter(o => apps.has(o[0]) && o[0] !== 'chi').forEach(([id, box, m, min, d]) => open(id, { box, mode: m, min, quiet: true, scriv: scrivanie[d] })); if (fromHash()) root.classList.remove('carica'); else open('chi', { avvio: true }); root.classList.add('pronto'); }
+    app: a => apps.set(a.id, a), apps, apri: open, chiudi: close, via, sfondo: wall, intero, ordina: tidy, disponi: () => { if ($('icone').firstChild) layout(); }, store, el, text: id => document.querySelector(`#testi [data-t="${id}"]`).cloneNode(true),
+    avvia() {
+      const ord = window.MV.ordine, sito = [...apps.values()].find(a => a.addio); // un'app con "addio" si apre da sola all'avvio e copre tutto: e' il sito
+      if (ord) { const l = [...apps], p = k => { const i = ord.indexOf(k); return i < 0 ? 1e3 : i; }; l.sort((a, b) => p(a[0]) - p(b[0])); apps.clear(); l.forEach(([k, v]) => apps.set(k, v)); }
+      MVOS.meteo?.avvia(); icons(); wall(); list(''); let old = []; try { old = JSON.parse(sessionStorage.getItem('mvos-finestre')) || []; } catch {} try { const n = JSON.parse(sessionStorage.getItem('mvos-desktop')); if (Array.isArray(n)) n.slice(0, MASSIMO).forEach((t, i) => i ? scrivanie.push({ nome: String(t) }) : (scrivanie[0].nome = String(t))); } catch {} segnaQui(); old.filter(o => apps.has(o[0]) && !apps.get(o[0]).addio).forEach(([id, box, m, min, d]) => open(id, { box, mode: m, min, quiet: true, scriv: scrivanie[d] })); if (fromHash()) root.classList.remove('carica'); else if (sito) open(sito.id, { avvio: true }); else MVOS.riavvio(null, () => root.classList.remove('carica')); root.classList.add('pronto'); }
   };
 }

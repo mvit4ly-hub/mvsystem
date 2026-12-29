@@ -9,9 +9,11 @@
 <meta name="theme-color" content="#013b78">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -134 2073 2073'%3E%3Cpath fill='%23fff' stroke='%23fff' stroke-width='165' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327ZM515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3Cpath fill='%23025dba' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327Z'/%3E%3Cpath fill='%23ffd01a' d='M515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3C/svg%3E">
 <style>html{background:#03102a}.carica body{background:#03102a!important}.carica body>*{opacity:0!important}.carica *{transition:none!important}</style>
-<link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3edfff4a">
+<link rel="preload" href="os/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="os/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="os/style.css?v=f3c52db3">
+<link rel="stylesheet" href="sito/stile.css?v=58c99f71">
+<script>window.MV_RADICE = 'os/'; // la cartella del sistema operativo</script>
 <script>
 // Telefono = si usa col dito e ha lo schermo piccolo: vede solo l'avviso. Computer e tablet aprono il sistema.
 if (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600) document.documentElement.classList.add('telefono');
@@ -21,32 +23,35 @@ else { document.documentElement.classList.add('carica'); setTimeout(() => docume
 </head>
 <body>
 <h1 class="solo-voce">MVSystem OS, il sistema di MV System</h1>
-<main id="scrivania" aria-label="Scrivania"><div id="icone"></div><div id="aggancio" hidden></div><div id="lazo" hidden></div></main>
-<div id="finestre"></div>
 
-<div id="panorama" hidden role="dialog" aria-label="Vista dei desktop"></div>
-<div id="cartello" hidden role="status"></div>
-<div id="menu" hidden role="dialog" aria-label="Menu di MVSystem OS">
-  <label id="ricerca-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="cerca-menu" type="search" placeholder="Cerca app e servizi" aria-label="Cerca app e servizi" autocomplete="off" spellcheck="false"></label>
-  <div id="elenco"></div>
-  <div class="piede"><button id="chi-sei"><i aria-hidden="true"></i><span></span></button><button id="ordina">Riordina le icone</button></div>
-</div>
-<div id="sotto" hidden role="menu"></div>
-<div id="calendario" hidden role="dialog" aria-label="Calendario"></div>
-<div id="contesto" hidden role="menu"></div>
-
-<footer id="barra" aria-label="Barra delle applicazioni">
-  <button id="avvio" aria-label="Menu di MVSystem OS" aria-expanded="false"></button>
-  <label id="ricerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="cerca" type="search" placeholder="Cerca" aria-label="Cerca app e servizi" autocomplete="off" spellcheck="false"></label>
-  <button id="desktop" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V4h13v10h-4"/><path class="pieno" d="M3 8h14v11H3z"/></svg></button>
-  <div id="aperte"></div>
-  <div class="tray"><button id="mostra" aria-label="Mostra la scrivania" title="Mostra la scrivania"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6"/></svg></button><button id="intero" hidden></button><button id="ora" aria-label="Calendario"></button></div>
-</footer>
-
-<aside id="occhio" class="spento" hidden aria-label="Controllo con la mano">
-  <canvas id="vista" width="320" height="240" aria-hidden="true"></canvas><p id="stato" role="status"></p>
-</aside>
-<div id="puntatore" hidden aria-hidden="true"></div>
+<!-- sistema --><!-- questo elenco lo scrive strumenti/aggiorna.py, copiandolo da mvsystem-os -->
+<script src="os/js/scheletro.js?v=1caffd36"></script>
+<script src="os/js/config.js?v=1ca5188c"></script>
+<script src="os/js/icone.js?v=43af51c6"></script>
+<script src="os/js/sistema.js?v=c944ba23"></script>
+<script src="os/js/meteo.js?v=9683fea0"></script>
+<script src="os/js/app.js?v=e8d4eb5d"></script>
+<script src="os/js/purify.min.js?v=f09e170e"></script>
+<script src="os/js/docx.js?v=8744acc2"></script>
+<script src="os/js/scrittura.js?v=31918b76"></script>
+<script src="os/js/ufficio.js?v=0a42b459"></script>
+<script src="os/js/formule.js?v=2879f07b"></script>
+<script src="os/js/xlsx.js?v=4da82b04"></script>
+<script src="os/js/fogli.js?v=f89f10b7"></script>
+<script src="os/js/pptx.js?v=50681959"></script>
+<script src="os/js/slide.js?v=fa9e1590"></script>
+<script src="os/js/filtri.js?v=bfe60661"></script>
+<script src="os/js/psd.js?v=51e90007"></script>
+<script src="os/js/pixel.js?v=13b28acd"></script>
+<script src="os/js/suoni.js?v=7b89f85d"></script>
+<script src="os/js/telefono.js?v=faab6fb9"></script>
+<script src="os/js/visual.js?v=91a43676"></script>
+<script src="os/js/radio.js?v=b2e0ef12"></script>
+<script src="os/js/utente.js?v=4ba75a31"></script>
+<script src="os/js/vetro.js?v=8707c4de"></script>
+<script src="os/js/riavvio.js?v=adc3890d"></script>
+<script src="os/js/mano.js?v=6d40f1be"></script>
+<!-- /sistema -->
 
 <section id="telefono">
   <div class="marchio"></div>
@@ -69,32 +74,20 @@ else { document.documentElement.classList.add('carica'); setTimeout(() => docume
     <ul><li>Siti e piattaforme web, anche fuori dagli schemi come questo</li><li>App Android</li><li>Gestionali su misura e automazioni</li><li>Software audio e strumenti interattivi</li></ul>
     <div class="azioni"><button data-apri="progetti">Prova le app</button><button data-apri="contatti" class="altro">Ho un’idea</button></div>
   </article>
-  <article data-t="s-android"><img src="img/telefono.jpg" alt="Telefono con un’app aperta, appoggiato su un circuito" width="960" height="400"><h2>App Android</h2><p>Dall’idea al Play Store. Le progetto perché restino veloci anche sui telefoni economici.</p><ul><li>Funzionano anche senza rete e si sincronizzano dopo</li><li>Usano fotocamera, GPS, Bluetooth e notifiche</li><li>Collegate a un pannello web, se ti serve</li></ul></article>
-  <article data-t="s-web"><img src="img/codice.jpg" alt="Codice su uno schermo in primo piano" width="960" height="400"><h2>Piattaforme web</h2><p>Il lavoro di un’azienda in un solo posto, aperto dal browser.</p><ul><li>Gestionali, aree clienti e prenotazioni</li><li>Collegamenti con i programmi che usi già</li><li>Accessi protetti e backup provati</li></ul></article>
-  <article data-t="s-gaming"><img src="img/pc.jpg" alt="Interno di un PC da gaming con raffreddamento a liquido" width="960" height="400"><h2>PC gaming</h2><p>Scelgo i pezzi in base ai giochi e al budget, poi monto, collego e provo tutto sotto carico.</p><ul><li>Compatibilità e ingombri controllati prima di ordinare</li><li>Ventole tarate tra temperatura e silenzio</li><li>Memoria e scheda video ottimizzate</li></ul></article>
-  <article data-t="s-assistenza"><img src="img/raffreddamento.jpg" alt="Raffreddamento di un processore con il logo MV System" width="960" height="400"><h2>Assistenza hardware e software</h2><p>Un sintomo può avere dieci cause. Le escludo una alla volta, senza cambiare pezzi a caso.</p><ul><li>PC lenti, bloccati o che non partono</li><li>Schermate blu, driver e aggiornamenti</li><li>Virus, reti e stampanti</li></ul></article>
+  <article data-t="s-android"><img src="sito/img/telefono.jpg" alt="Telefono con un’app aperta, appoggiato su un circuito" width="960" height="400"><h2>App Android</h2><p>Dall’idea al Play Store. Le progetto perché restino veloci anche sui telefoni economici.</p><ul><li>Funzionano anche senza rete e si sincronizzano dopo</li><li>Usano fotocamera, GPS, Bluetooth e notifiche</li><li>Collegate a un pannello web, se ti serve</li></ul></article>
+  <article data-t="s-web"><img src="sito/img/codice.jpg" alt="Codice su uno schermo in primo piano" width="960" height="400"><h2>Piattaforme web</h2><p>Il lavoro di un’azienda in un solo posto, aperto dal browser.</p><ul><li>Gestionali, aree clienti e prenotazioni</li><li>Collegamenti con i programmi che usi già</li><li>Accessi protetti e backup provati</li></ul></article>
+  <article data-t="s-gaming"><img src="sito/img/pc.jpg" alt="Interno di un PC da gaming con raffreddamento a liquido" width="960" height="400"><h2>PC gaming</h2><p>Scelgo i pezzi in base ai giochi e al budget, poi monto, collego e provo tutto sotto carico.</p><ul><li>Compatibilità e ingombri controllati prima di ordinare</li><li>Ventole tarate tra temperatura e silenzio</li><li>Memoria e scheda video ottimizzate</li></ul></article>
+  <article data-t="s-assistenza"><img src="sito/img/raffreddamento.jpg" alt="Raffreddamento di un processore con il logo MV System" width="960" height="400"><h2>Assistenza hardware e software</h2><p>Un sintomo può avere dieci cause. Le escludo una alla volta, senza cambiare pezzi a caso.</p><ul><li>PC lenti, bloccati o che non partono</li><li>Schermate blu, driver e aggiornamenti</li><li>Virus, reti e stampanti</li></ul></article>
   <article data-t="s-dati"><h2>Recupero dati</h2><p class="avviso">Spegni il dispositivo e non riaccenderlo: ogni accensione può peggiorare il danno.</p><p>Lavoro su una copia del disco, mai sull’originale.</p><ul><li>Hard disk, SSD e chiavette USB</li><li>File cancellati e dischi formattati</li><li>Se il guasto è meccanico serve una camera bianca: te lo dico subito</li></ul></article>
 </div>
 
-<script src="js/config.js?v=05c8a458"></script>
-<script src="js/icone.js?v=43af51c6"></script>
-<script src="js/sistema.js?v=abfe2b03"></script>
-<script src="js/meteo.js?v=9683fea0"></script><script src="js/officina.js?v=a7e15698"></script><script src="js/programmi.js?v=1fc4023a"></script><script src="js/horror.js?v=8fa2f5e0"></script><script src="js/sito.js?v=9f69def8"></script>
-<script src="js/app.js?v=d975802d"></script>
-<script src="js/purify.min.js?v=f09e170e"></script>
-<script src="js/docx.js?v=8744acc2"></script>
-<script src="js/scrittura.js?v=31918b76"></script>
-<script src="js/ufficio.js?v=0a42b459"></script>
-<script src="js/formule.js?v=2879f07b"></script>
-<script src="js/xlsx.js?v=4da82b04"></script>
-<script src="js/fogli.js?v=f89f10b7"></script>
-<script src="js/pptx.js?v=50681959"></script>
-<script src="js/slide.js?v=fa9e1590"></script>
-<script src="js/filtri.js?v=bfe60661"></script>
-<script src="js/psd.js?v=51e90007"></script>
-<script src="js/pixel.js?v=13b28acd"></script>
-<script src="js/suoni.js?v=7b89f85d"></script><script src="js/telefono.js?v=30a4495b"></script><script src="js/visual.js?v=91a43676"></script><script src="js/radio.js?v=b2e0ef12"></script>
-<script src="js/utente.js?v=4ba75a31"></script><script src="js/vetro.js?v=8707c4de"></script><script src="js/riavvio.js?v=5657e905"></script><script src="js/mano.js?v=41903f43"></script>
+<!-- il sito -->
+<script src="sito/js/config.js?v=082692d2"></script>
+<script src="sito/js/pagine.js?v=f375fd6c"></script>
+<script src="sito/js/officina.js?v=a7e15698"></script>
+<script src="sito/js/programmi.js?v=1fc4023a"></script>
+<script src="sito/js/horror.js?v=3242c1ac"></script>
+<script src="sito/js/sito.js?v=be4a38e5"></script>
 <script>
 if (!document.documentElement.classList.contains('telefono')) MVOS.avvia();
 else {

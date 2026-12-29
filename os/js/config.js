@@ -1,10 +1,7 @@
-// Dati di MVSystem OS. Un recapito vuoto mostra "da inserire".
+// Dati di MVSystem OS. Chi lo usa (il sito, l'autoradio) puo' aggiungere o cambiare voci dopo questo file, con Object.assign(MV, { ... })
 window.MV = {
-  email: '',
-  telefono: '',
-  piva: '',
   // La radio. In "server" va l'indirizzo https del programma radio.js che gira sul tuo PC, per esempio 'https://pc.nome.ts.net'.
-  // Vuoto, o a PC spento, va in onda la selezione automatica con i brani del sito.
+  // Vuoto, o a PC spento, la radio risulta "Non in onda".
   radio: { nome: 'MVSystem Radio', server: 'https://desktop-pu1n8ff.tail2a75af.ts.net' },
   // Le app Android mostrate dentro l'app "Telefono", nella loro versione web. Per aggiungerne una copia il blocco tra { }.
   // url: indirizzo https della versione web, o una cartella dentro telefono/. apk e store: indirizzi https, facoltativi.
@@ -14,8 +11,4 @@ window.MV = {
       punti: ['Bollette, scadenze e spese del mese', 'Promemoria dei farmaci', 'Lista della spesa condivisa', 'Accessi diversi per ogni familiare'],
       nota: 'È la vera app, con una famiglia di esempio. Quello che scrivi resta nel tuo browser.', apk: '', store: '' }
   ],
-  // Le tue app: aggiungi qui una riga e compare in "Progetti" e nel menu.
-  // Si apre in una finestra di MVSystem OS. L'indirizzo deve accettare di essere mostrato dentro un'altra pagina.
-  // Esempio: { nome: 'Magazzino', testo: 'Gestione scorte per officine', url: 'https://magazzino.mvsystem.it' }
-  progetti: []
 };

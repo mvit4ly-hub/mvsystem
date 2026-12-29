@@ -38,8 +38,8 @@ window.MANO = { accesa: false, attesa: false, testo: '' };
   const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('file')); document.head.append(s); });
   async function engine() {
     if (hands) return hands; say('Carico il riconoscimento della mano. La prima volta serve qualche secondo.');
-    if (!window.Hands) await script('mani/hands.js');
-    const h = new window.Hands({ locateFile: f => 'mani/' + (window.MV_FILE?.[f] || f) }); h.setOptions({ maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: .6, minTrackingConfidence: .55 });
+    if (!window.Hands) await script(MVOS.via('mani/hands.js'));
+    const h = new window.Hands({ locateFile: f => MVOS.via('mani/') + (window.MV_FILE?.[f] || f) }); h.setOptions({ maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: .6, minTrackingConfidence: .55 });
     h.onResults(r => { if (!on) return; const p = r.multiHandLandmarks?.[0]; read(p, performance.now()); paint(r.image, p); }); await h.initialize(); return hands = h;
   }
   async function start() {
