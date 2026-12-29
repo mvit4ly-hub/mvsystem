@@ -8,7 +8,7 @@ window.MV = {
   radio: { nome: 'MVSystem Radio', server: 'https://desktop-pu1n8ff.tail2a75af.ts.net' },
   // Le app Android mostrate dentro l'app "Telefono", nella loro versione web. Per aggiungerne una copia il blocco tra { }.
   // url: indirizzo https della versione web, o una cartella dentro telefono/. apk e store: indirizzi https, facoltativi.
-  telefono: [
+  appTelefono: [
     { id: 'mycasa', nome: 'MyCasa', sotto: 'Agenda di famiglia', icona: 'telefono/mycasa/icona.png', colore: '#1b3cb4', url: 'telefono/mycasa/index.html',
       testo: 'Tiene insieme le cose di casa: quello che c’è da pagare, le medicine da prendere e la spesa da fare, condivisi tra i familiari.',
       punti: ['Bollette, scadenze e spese del mese', 'Promemoria dei farmaci', 'Lista della spesa condivisa', 'Accessi diversi per ogni familiare'],
