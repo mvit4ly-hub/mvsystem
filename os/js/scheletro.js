@@ -15,7 +15,6 @@ document.currentScript.insertAdjacentHTML('beforebegin', `<main id="scrivania" a
 
 <footer id="barra" aria-label="Barra delle applicazioni">
   <button id="avvio" aria-label="Menu di MVSystem OS" aria-expanded="false"></button>
-  <label id="ricerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="cerca" type="search" placeholder="Cerca" aria-label="Cerca app e servizi" autocomplete="off" spellcheck="false"></label>
   <button id="desktop" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V4h13v10h-4"/><path class="pieno" d="M3 8h14v11H3z"/></svg></button>
   <div id="aperte"></div>
   <div class="tray"><button id="mostra" aria-label="Mostra la scrivania" title="Mostra la scrivania"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6"/></svg></button><button id="intero" hidden></button><button id="ora" aria-label="Calendario"></button></div>
