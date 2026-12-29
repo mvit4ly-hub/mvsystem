@@ -8,8 +8,7 @@
     coltello: { p: [.35, .365], corpo: [[.35,.365],[.86,.82]], r: 0.12, k: 0.42, giri: 1, ms: 210, crepa: .2, suono: 'lamina', vel: 1.15, sangue: .8 },
     lama: { p: [.375, .48], corpo: [[.42,.3],[.56,.5],[.45,.75]], r: 0.27, k: 0.44, giri: 2.5, ms: 280, crepa: .34, suono: 'sega', vel: 1, sangue: 1.2 },
     mannaia: { p: [.31, .37], corpo: [[.24,.2],[.4,.5],[.89,.74]], r: 0.13, k: 0.45, giri: 1.25, ms: 270, crepa: .34, suono: 'tonfo', vel: 1.05, sangue: 1.15 },
-    piccone: { p: [.348, .416], corpo: [[.35,.42],[.5,.22],[.84,.1],[.5,.22],[.86,.88]], r: 0.09, k: 0.6, giri: 1, ms: 330, crepa: .38, suono: 'tonfo', vel: .72, sangue: 1.1 },
-    forbici: { p: [.285, .665], corpo: [[.285,.665],[.5,.5],[.62,.17],[.86,.44]], r: 0.13, k: 0.38, giri: 1.25, ms: 220, crepa: .2, suono: 'lamina', vel: 1.35, sangue: .75 }
+    piccone: { p: [.348, .416], corpo: [[.35,.42],[.5,.22],[.84,.1],[.5,.22],[.86,.88]], r: 0.09, k: 0.6, giri: 1, ms: 330, crepa: .38, suono: 'tonfo', vel: .72, sangue: 1.1 }
   };
 
   /* ---------- suoni ---------- */
@@ -85,7 +84,7 @@
 
       const A = ARMI[nome]; if (!A || !visibile()) return; const o = pianta(nome, A, x, y, rot), H = b.clientHeight, da = x < .5 ? 1 : -1; suona('fischio', .3, { dove: da * -.6, vel: 260 / A.ms * .8 });
       await o.cosa.animate([{ transform: `translate(${-da * H * .5}px,${H * .42}px) scale(4.2) rotate(${o.rot - A.giri * 360}deg)`, opacity: 0, filter: 'blur(9px) brightness(.5)' }, { opacity: 1, offset: .25 }, { transform: `translate(0,0) scale(1) rotate(${o.rot}deg)`, opacity: 1, filter: 'blur(1.5px) brightness(1)' }], { duration: A.ms, easing: 'cubic-bezier(.35,.1,.75,.7)' }).finished.catch(() => {}); if (!visibile() || !piantati.has(o)) { piantati.delete(o); o.el.remove(); return; }
-      suona(A.suono, .62, { dove: x * 1.4 - .7, vel: A.vel }); rompi(o, A); scossa(Math.min(1.25, A.sangue)); const v = nome === 'forbici' || nome === 'coltello' ? 5 : 3; [o.cosa, o.ombra].forEach(i => i.animate([1, -.75, .5, -.32, .2, -.1, 0].map(k => ({ transform: `rotate(${o.rot + k * v}deg)` })), { duration: 460 })); sg.schizzo(o, x, y, A.sangue); if (Math.random() < .5) setTimeout(() => visibile() && piantati.has(o) && sg.schizzo(o, x, y, A.sangue * .5, Math.PI / 2 + caso(-.8, .8)), caso(500, 1100));
+      suona(A.suono, .62, { dove: x * 1.4 - .7, vel: A.vel }); rompi(o, A); scossa(Math.min(1.25, A.sangue)); const v = nome === 'coltello' ? 5 : 3; [o.cosa, o.ombra].forEach(i => i.animate([1, -.75, .5, -.32, .2, -.1, 0].map(k => ({ transform: `rotate(${o.rot + k * v}deg)` })), { duration: 460 })); sg.schizzo(o, x, y, A.sangue); if (Math.random() < .5) setTimeout(() => visibile() && piantati.has(o) && sg.schizzo(o, x, y, A.sangue * .5, Math.PI / 2 + caso(-.8, .8)), caso(500, 1100));
     }
     const colpisci = () => { if (!visibile() || piantati.size >= MASSIMO) return false; if (!mazzo.length) mazzo = Object.keys(ARMI).sort(() => Math.random() - .5); for (let i = mazzo.length - 1; i >= 0; i--) { const n = mazzo[i], q = libero(n); if (q) { mazzo.splice(i, 1); lancia(n, q.x, q.y, q.rot); return true; } } return false; };
     /* al massimo tre attrezzi in tutto, uno per pagina, in pagine scelte a caso: arrivano mentre la si guarda e poi restano. Mai piu' di due pagine nuove di fila senza niente */
