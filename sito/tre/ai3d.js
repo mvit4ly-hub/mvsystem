@@ -4,7 +4,7 @@ import { RITMO } from './motore.js';
 import { attrezzi, scatola, tubo, arrot, lastra, figura, disco, barattolo, anello } from './attrezzi.js';
 const liscio = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
 const RIGHE = [[26, [['ora', 'bianco'], [' = ', 'grigio'], ['adesso', 'cielo'], ['()', 'bianco']]], [42, [['ore', 'bianco'], ['.gira', 'cielo'], ['(ora / ', 'bianco'], ['12', 'verde'], [')', 'bianco']]], [60, [['minuti', 'bianco'], ['.gira', 'cielo'], ['(ora)', 'bianco']]], [78, [['luci', 'bianco'], ['.accendi', 'cielo'], ['()', 'bianco']]]];
-const TROVA = 106, CORREGGE = 128, CX = 1.2, CZ = 2.5, R = 1.2;
+const TROVA = 106, CORREGGE = 128, CX = .98, CZ = 2.5, R = 1.2;
 export default async () => {
   const { gruppi, tempi, pezzo, caso, scrivi, passo } = await attrezzi(11), EX = -2.45, EW = 3.2, EZ = .1, EH = 2.02, EY = -.8, CORPO = .245, P = CORPO * passo, rz = i => EZ + EH - .66 - i * .36, TX = EX + .46; let evid = null; const lanc = {};
   // la richiesta

@@ -59,8 +59,7 @@
 .sito .cont{scrollbar-width:none}.sito .cont::-webkit-scrollbar{display:none}
 /* nel tema horror la M del logo ha lo stesso rosso del pulsante */
 .horror .sito .segno-h .emme,.horror .sito .marchio .emme{fill:#a3121a}
-.sito .passi-vivi{margin:22px 0 26px;padding:0;list-style:none}.sito .passi-vivi li{position:relative;padding:5px 0 5px 26px;line-height:1.4;opacity:.72;transition:opacity .3s}.sito .passi-vivi li b{font-weight:680}.sito .passi-vivi li::before{content:""!important;position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#ffffff59!important;transition:.3s}.sito .passi-vivi .su{opacity:1}.sito .passi-vivi .su::before{background:var(--giallo)!important;box-shadow:0 0 0 5px #ffd01a33}.horror .sito .passi-vivi .su::before{background:#e0202b!important;box-shadow:0 0 0 5px #e0202b40}
-.nastro section:has(.passi-vivi) h2{white-space:nowrap}.nastro section:has(.passi-vivi) .cont>div{width:max-content;max-width:100%}.sito .cont>div:has(.passi-vivi) .primo-p{max-width:590px}.horror .dx .velo2{background:linear-gradient(270deg,#070203 50%,#070203eb 54%,#07020370 61%,#07020300 72%)}@container sito (max-width:900px){.horror .dx .velo2{background:#070203c7}}
+.nastro section:has(.lingue) h2{white-space:nowrap}.nastro section:has(.lingue) .cont>div{width:max-content;max-width:100%}.sito .cont>div:has(.lingue) .primo-p{max-width:590px}.horror .dx .velo2{background:linear-gradient(270deg,#070203 50%,#070203eb 54%,#07020370 61%,#07020300 72%)}@container sito (max-width:900px){.horror .dx .velo2{background:#070203c7}}
 .horror .scena-pc{filter:grayscale(1) brightness(.85) sepia(1) hue-rotate(-56deg) saturate(4.6) contrast(1.1)}.horror .pc-tasti button:hover{background:#a3121a}
 /* scene in 3D: sfondo, tela del palco, ultimo fotogramma, immagine di riserva, caricamento */
 .scena-pc{position:absolute;inset:0;overflow:hidden;transform:translateX(calc(var(--o)*9%));background:#03132e url(img/fondo.webp) 0 0/100% 100%}.dx>.scena-pc{background-image:url(img/fondo-sx.webp)}
@@ -78,3 +77,4 @@
 @container sito (max-width:900px){.scena-pc{opacity:.3}.attesa{display:none}}
 /* elenco della prima pagina, con i punti come nella seconda */
 .sito .punti{margin:22px 0 28px}.sito .punti li{padding:6px 0 6px 28px;font-size:clamp(18px,1.6cqw,23px);line-height:1.4}.sito .punti .stacco{margin-top:20px}.sito .punti li::before{left:0;top:calc(6px + .7em - 5px);width:10px;height:10px;border-radius:50%;clip-path:none;background:var(--giallo)}.horror .sito .punti li::before{background:#e0202b!important}
+.sito .lingue li{font-size:clamp(17px,1.35cqw,20px)}.sito .lingue b{font-weight:680;color:#ffd01a}.horror .sito .lingue b{color:#ff6a5e}
