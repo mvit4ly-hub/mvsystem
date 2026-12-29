@@ -23,7 +23,7 @@
   async function carica(forza) {
     const l = luogo(), chi = ++chiesto, k = l.lat.toFixed(2) + ',' + l.lon.toFixed(2), mem = store.get('meteo-om', null); if (!dati && mem?.k === k && Date.now() - mem.q < 216e5) { try { dati = riassumi(mem.j); stato = mem.q; disegna(); } catch {} } if (!forza && mem?.k === k && Date.now() - mem.q < 18e5) return;
     try { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat.toFixed(2)}&longitude=${l.lon.toFixed(2)}&current=temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=5`, { signal: AbortSignal.timeout(12000), referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error(r.status); const j = await r.json(), d = riassumi(j); if (chi !== chiesto) return; dati = d; finto = false; stato = Date.now(); store.set('meteo-om', { k, q: stato, j }); }
-    catch { if (chi !== chiesto) return; if (window.top !== window || window.METEO_ESEMPIO) { finto = true; dati = riassumi(esempio()); } else if (!dati) stato = 'errore'; } disegna();
+    catch { if (chi !== chiesto) return; if (window.MV_OSPITE || window.METEO_ESEMPIO) { finto = true; dati = riassumi(esempio()); } else if (!dati) stato = 'errore'; } disegna();
   }
   function disegna() {
     if (!box || cerca) return; const l = luogo(), D = dati, c = D && leggi(D.ora.s); box.dataset.c = !c ? 'niente' : c.notte && /sereno|poco/.test(c.k) ? 'notte' : /sereno|poco/.test(c.k) ? 'bello' : /nuvoloso|nebbia/.test(c.k) ? 'grigio' : 'brutto';

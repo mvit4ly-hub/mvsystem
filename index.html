@@ -8,6 +8,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#013b78">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -134 2073 2073'%3E%3Cpath fill='%23fff' stroke='%23fff' stroke-width='165' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327ZM515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3Cpath fill='%23025dba' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327Z'/%3E%3Cpath fill='%23ffd01a' d='M515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3C/svg%3E">
+<script>
+// Schermi piu' grandi di 1080 (2K, 4K): il sito gira in una cornice da 1080 ingrandita in proporzione, cosi' si vede uguale ma piu' nitido.
+// Fuori dalla cornice c'e' solo questo; dentro, il sito crede di essere su uno schermo normale: mouse, finestre e misure tornano da soli.
+(() => {
+  const root = document.documentElement, quanto = () => Math.max(1, Math.min(innerWidth / 1920, innerHeight / 940)); let mia = false; try { mia = self !== top && parent === top && !!parent.MV_CORNICE; } catch { /* ospitati da un altro sito */ }
+  window.MV_OSPITE = self !== top && !mia;
+  if (mia) { // schermo intero e nitidezza passano dalla cornice
+    const P = parent.document, C = parent.MV_CORNICE, da = (o, n, get) => Object.defineProperty(o, n, { configurable: true, get }); Element.prototype.requestFullscreen = o => P.documentElement.requestFullscreen(o); document.exitFullscreen = () => P.exitFullscreen(); da(document, 'fullscreenElement', () => P.fullscreenElement ? root : null); da(document, 'fullscreenEnabled', () => P.fullscreenEnabled); da(window, 'devicePixelRatio', () => parent.devicePixelRatio * C.f); C.schermo = () => document.dispatchEvent(new Event('fullscreenchange')); return;
+  }
+  if (self !== top || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600)) return;
+  if (quanto() < 1.02) { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (quanto() >= 1.02 && !document.querySelector('.finestra:not(:has(.sito))')) location.reload(); }, 700); }); return; } // schermo cambiato a sito aperto: si ricarica solo se non c'e' lavoro in corso
+  const C = window.MV_CORNICE = { f: 1 }, u = new URL(location.href), q = document.createElement('iframe'); window.stop(); u.searchParams.set('cornice', '1'); q.src = u.href; q.title = 'MVSystem OS'; q.allow = 'fullscreen; autoplay; camera; microphone; clipboard-read; clipboard-write'; const corpo = document.body || root.appendChild(document.createElement('body')); root.style.cssText = 'overflow:hidden;background:#03102a'; corpo.style.margin = 0; q.style.cssText = 'position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#03102a';
+  const misura = () => { C.f = quanto(); q.style.width = Math.ceil(innerWidth / C.f) + 'px'; q.style.height = Math.ceil(innerHeight / C.f) + 'px'; q.style.transform = C.f > 1 ? `scale(${C.f})` : 'none'; }; misura(); addEventListener('resize', misura); const tasti = () => { const d = q.contentDocument, e = d?.activeElement; q.focus(); (e && e !== d.body ? e : d?.querySelector('.nastro'))?.focus({ preventScroll: true }); }; q.onload = tasti; addEventListener('focus', () => { if (document.activeElement !== q) tasti(); }); addEventListener('hashchange', () => { q.contentWindow.location.hash = location.hash; }); document.addEventListener('fullscreenchange', () => C.schermo?.()); corpo.append(q);
+})();
+</script>
 <style>html{background:#03102a}.carica body{background:#03102a!important}.carica body>*{opacity:0!important}.carica *{transition:none!important}</style>
 <link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,12 +93,12 @@ else { document.documentElement.classList.add('carica'); setTimeout(() => docume
 <script src="js/config.js?v=05c8a458"></script>
 <script src="js/icone.js?v=43af51c6"></script>
 <script src="js/sistema.js?v=ebd6141c"></script>
-<script src="js/meteo.js?v=9683fea0"></script><script src="js/officina.js?v=7634b86c"></script><script src="js/programmi.js?v=22bcde53"></script><script src="js/horror.js?v=8fa2f5e0"></script><script src="js/sito.js?v=c9c2cf12"></script>
+<script src="js/meteo.js?v=3f455d13"></script><script src="js/officina.js?v=7634b86c"></script><script src="js/programmi.js?v=22bcde53"></script><script src="js/horror.js?v=8fa2f5e0"></script><script src="js/sito.js?v=c9c2cf12"></script>
 <script src="js/app.js?v=751a9d50"></script>
 <script src="js/purify.min.js?v=f09e170e"></script>
 <script src="js/docx.js?v=8744acc2"></script>
-<script src="js/scrittura.js?v=31918b76"></script>
-<script src="js/ufficio.js?v=0a42b459"></script>
+<script src="js/scrittura.js?v=9f37ddcf"></script>
+<script src="js/ufficio.js?v=4677acc6"></script>
 <script src="js/formule.js?v=2879f07b"></script>
 <script src="js/xlsx.js?v=4da82b04"></script>
 <script src="js/fogli.js?v=f89f10b7"></script>
