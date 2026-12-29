@@ -181,8 +181,8 @@
   }
 
   /* ---------- sfondo ---------- */
-  const SF = { logo: `url(${via('img/sfondo-logo.jpg')})`, pc: `url(${via('img/sfondo-pc.jpg')})`, blu: 'none', giallo: 'none' };
-  function wall(v) { if (v !== undefined) store.set('sfondo', v); v = store.get('sfondo', 'logo'); const own = typeof v === 'string' && /^data:image\/|^(sito\/)?img\//.test(v); desk.style.backgroundImage = own ? `url("${via(v).replace(/["\\]/g, '')}")` : SF[v] || SF.logo; desk.dataset.sfondo = own ? 'foto' : v; }
+  const SF = { scena: `url(${via('img/fondo.webp')})`, logo: `url(${via('img/sfondo-logo.jpg')})`, pc: `url(${via('img/sfondo-pc.jpg')})`, blu: 'none', giallo: 'none' };
+  function wall(v) { if (v !== undefined) store.set('sfondo', v); v = store.get('sfondo', 'scena'); const own = typeof v === 'string' && /^data:image\/|^(sito\/)?img\//.test(v); desk.style.backgroundImage = own ? `url("${via(v).replace(/["\\]/g, '')}")` : SF[v] || SF.scena; desk.dataset.sfondo = own ? 'foto' : v; }
 
   let rs = 0; addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(() => { layout(); wins.forEach(w => { setBox(w, w.mode ? areaDi(w) : fit(w.box)); }); }); });
   const fromHash = () => { const id = location.hash.slice(1); if (apps.has(id)) { open(id); return true; } };
