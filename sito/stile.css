@@ -74,5 +74,6 @@
 @keyframes at-gira{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}@keyframes at-gira2{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(-360deg)}}@keyframes at-apre{to{scale:2.6;opacity:0}}
 .nastro section[inert] .at-cubo,.nastro section[inert] .at-dentro{animation-play-state:paused}
 @container sito (max-width:900px){.scena-pc{opacity:.3}.attesa{display:none}}
-.sito .cont>div:has(.ciao){width:max-content;max-width:100%}.sito .ciao{max-width:none;font-size:clamp(17px,1.5cqw,23px);line-height:1.5}
+.sito .cont>div:has(.ciao){width:max-content;max-width:100%}.sito .ciao{max-width:none}.sito .ciao,.sito .cont h2+p{font-size:clamp(17px,1.5cqw,23px);line-height:1.5}
 .sito .lingue b{font-weight:inherit;color:#ffd01a}.horror .sito .lingue b{color:#ff6a5e}
+.sito .cont ul:last-child{margin-bottom:0}
