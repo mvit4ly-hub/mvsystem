@@ -57,7 +57,6 @@
 @media (prefers-reduced-motion:reduce){.hr-velo>i{animation:none}}
 /* niente barra di scorrimento a destra nel sito: si scorre con la rotella */
 .sito .cont{scrollbar-width:none}.sito .cont::-webkit-scrollbar{display:none}
-.sito .intro-p{max-width:462px;text-wrap:wrap;text-align:left;hyphens:none}
 /* nel tema horror la M del logo ha lo stesso rosso del pulsante */
 .horror .sito .segno-h .emme,.horror .sito .marchio .emme{fill:#a3121a}
 .sito .passi-vivi{margin:22px 0 26px;padding:0;list-style:none}.sito .passi-vivi li{position:relative;padding:5px 0 5px 26px;line-height:1.4;opacity:.72;transition:opacity .3s}.sito .passi-vivi li b{font-weight:680}.sito .passi-vivi li::before{content:""!important;position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#ffffff59!important;transition:.3s}.sito .passi-vivi .su{opacity:1}.sito .passi-vivi .su::before{background:var(--giallo)!important;box-shadow:0 0 0 5px #ffd01a33}.horror .sito .passi-vivi .su::before{background:#e0202b!important;box-shadow:0 0 0 5px #e0202b40}
@@ -77,3 +76,5 @@
 @keyframes at-gira{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}@keyframes at-gira2{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(-360deg)}}@keyframes at-apre{to{scale:2.6;opacity:0}}
 .nastro section[inert] .at-cubo,.nastro section[inert] .at-dentro{animation-play-state:paused}
 @container sito (max-width:900px){.scena-pc{opacity:.3}.attesa{display:none}}
+/* elenco della prima pagina, con i punti come nella seconda */
+.sito .punti{margin:22px 0 28px}.sito .punti li{padding:6px 0 6px 28px;font-size:clamp(18px,1.6cqw,23px);line-height:1.4}.sito .punti .stacco{margin-top:20px}.sito .punti li::before{left:0;top:calc(6px + .7em - 5px);width:10px;height:10px;border-radius:50%;clip-path:none;background:var(--giallo)}.horror .sito .punti li::before{background:#e0202b!important}
