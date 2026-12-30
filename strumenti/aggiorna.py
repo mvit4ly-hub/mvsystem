@@ -9,10 +9,6 @@ if not (os_ / 'js/sistema.js').exists(): sys.exit(f'Non trovo MVSystem OS in {os
 shutil.rmtree(sito / 'os', ignore_errors=True); (sito / 'os').mkdir()
 for n in ('js', 'img', 'fonts', 'mani', 'telefono'): shutil.copytree(os_ / n, sito / 'os' / n)
 shutil.copy(os_ / 'style.css', sito / 'os/style.css')
-# MV Studio si carica a pezzi: ogni pezzo prende lo stesso numero, cosi' non si mescolano versioni diverse
-st = sito / 'os/js/studio'; num = hashlib.sha1(b''.join(p.read_bytes() for p in sorted(st.glob('*.*')))).hexdigest()[:8]
-for p in st.glob('*.js'): p.write_text(re.sub(r"from '\./(\w+)\.js'", rf"from './\1.js?v={num}'", p.read_text()))
-p = sito / 'os/js/studio.js'; p.write_text(p.read_text().replace("V = src.match(/\\?.*$/)?.[0] || ''", f"V = '?v={num}'"))
 sha = subprocess.run(['git', '-C', str(os_), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
 (sito / 'os/LEGGIMI.txt').write_text(f'Copia di mvsystem-os, versione {sha or "sconosciuta"}. Non modificare qui: si cambia in mvsystem-os e poi si lancia strumenti/aggiorna.py\n')
 # l'elenco degli script del sistema arriva dal suo index.html

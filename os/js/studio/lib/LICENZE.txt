@@ -1,4 +1,0 @@
-mediabunny.js, aac.js   Mediabunny, licenza MPL 2.0    https://github.com/Vanilagy/mediabunny
-gifenc.js               gifenc, licenza MIT            https://github.com/mattdesl/gifenc
-(da jsDelivr)           Transformers.js, Apache 2.0    https://github.com/huggingface/transformers.js
-../sfondo/              MediaPipe Selfie Segmentation, Apache 2.0
