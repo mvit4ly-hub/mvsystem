@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>MVSystem OS</title>
+<meta name="description" content="MVSystem OS: un sistema operativo che gira nel browser, con scrivania, finestre, app da ufficio, grafica e radio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#013b78">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -134 2073 2073'%3E%3Cpath fill='%23fff' stroke='%23fff' stroke-width='165' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327ZM515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3Cpath fill='%23025dba' d='M72 96H498L1017 614 1535 96H1961V1327L1572 1716V541L1017 1095 461 541V1716L72 1327Z'/%3E%3Cpath fill='%23ffd01a' d='M515 674 1016 1171 1518 674V1138L1016 1597 515 1138Z'/%3E%3C/svg%3E">
+<style>html{background:#03102a}.carica body{background:#03102a!important}.carica body>*{opacity:0!important}.carica *{transition:none!important}</style>
+<link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<script>window.MV_SITO = '../'; // dove sta il sito, per gli sfondi presi da li'</script>
+<link rel="stylesheet" href="style.css?v=83ca4aee">
+<script>
+// Telefono = si usa col dito e ha lo schermo piccolo: vede solo l'avviso. Computer e tablet aprono il sistema.
+if (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600) document.documentElement.classList.add('telefono');
+// finche' non parte la schermata di avvio non si vede nulla
+else { document.documentElement.classList.add('carica'); setTimeout(() => document.documentElement.classList.remove('carica'), 8000); }
+</script>
+</head>
+<body>
+<h1 class="solo-voce">MVSystem OS</h1>
+
+<!-- sistema -->
+<script src="js/scheletro.js?v=06471070"></script>
+<script src="js/config.js?v=a7b313a9"></script>
+<script src="js/icone.js?v=32fd847c"></script>
+<script src="js/sistema.js?v=5b47c9ec"></script>
+<script src="js/meteo.js?v=87099ed1"></script>
+<script src="js/app.js?v=5e39ffb0"></script>
+<script src="js/impostazioni.js?v=47544009"></script>
+<script src="js/purify.min.js?v=f09e170e"></script>
+<script src="js/docx.js?v=8744acc2"></script>
+<script src="js/scrittura.js?v=31918b76"></script>
+<script src="js/ufficio.js?v=9acf8939"></script>
+<script src="js/formule.js?v=2879f07b"></script>
+<script src="js/xlsx.js?v=4da82b04"></script>
+<script src="js/fogli.js?v=f89f10b7"></script>
+<script src="js/pptx.js?v=50681959"></script>
+<script src="js/slide.js?v=fa9e1590"></script>
+<script src="js/pdfscrivi.js?v=c13cc468"></script>
+<script src="js/pdfapp.js?v=c5b26632"></script>
+<script src="js/filtri.js?v=bfe60661"></script>
+<script src="js/psd.js?v=51e90007"></script>
+<script src="js/pixel.js?v=13b28acd"></script>
+<script src="js/suoni.js?v=7b89f85d"></script>
+<script src="js/telefono.js?v=faab6fb9"></script>
+<script src="js/visual.js?v=cf15e34f"></script>
+<script src="js/radio.js?v=b2b5cbf4"></script>
+<script src="js/utente.js?v=4ebe473f"></script>
+<script src="js/vetro.js?v=8707c4de"></script>
+<script src="js/riavvio.js?v=6e6a46d6"></script>
+<script src="js/mano.js?v=6d40f1be"></script>
+<!-- /sistema -->
+
+<section id="telefono">
+  <div class="marchio"></div>
+  <h2>MVSystem OS si apre dal computer</h2>
+  <p>È un sistema con icone, finestre e app da usare con mouse e tastiera. Visita questa pagina da un PC per provarlo.</p>
+</section>
+
+<script>
+if (!document.documentElement.classList.contains('telefono')) MVOS.avvia(); else document.querySelector('#telefono .marchio').innerHTML = ICONE.mv;
+</script>
+</body>
+</html>

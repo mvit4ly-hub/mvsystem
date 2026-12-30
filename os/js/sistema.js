@@ -2,7 +2,7 @@
 {
   const $ = id => document.getElementById(id), root = document.documentElement, clamp = (v, a, b) => Math.min(Math.max(a, b), Math.max(a, v));
   const store = { get(k, d) { try { const v = localStorage.getItem('mvos-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('mvos-' + k, JSON.stringify(v)); } catch {} } };
-  const RADICE = window.MV_RADICE || '', via = p => /^(img|telefono|mani)\//.test(p) ? RADICE + p : p; // dove stanno i file del sistema, se la pagina e' in un'altra cartella
+  const RADICE = window.MV_RADICE || '', via = p => /^(img|telefono|mani)\//.test(p) ? RADICE + p : /^sito\//.test(p) ? (window.MV_SITO || '') + p : p; // dove stanno i file del sistema, se la pagina e' in un'altra cartella
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
   const apps = new Map(), wins = new Map(), desk = $('scrivania'), area = $('finestre'), BAR = 56;
   const W = () => innerWidth, H = () => innerHeight - BAR;

@@ -20,4 +20,8 @@ if n != 1: sys.exit('Non trovo i segni <!-- sistema --> in index.html')
 # numero di versione, cosi' i browser non usano copie vecchie
 versione = lambda m: f'{m[1]}{m[2]}?v={hashlib.sha1((sito / m[2]).read_bytes()).hexdigest()[:8]}"'
 h = re.sub(r'((?:src|href)=")((?:os|sito)/[\w./-]+\.(?:js|css))(?:\?v=\w+)?"', versione, h)
-(sito / 'index.html').write_text(h); print('Sistema', sha or '?', '-', h.count('?v='), 'file con versione')
+(sito / 'index.html').write_text(h)
+# os/index.html: il sistema da solo, all'indirizzo /os
+s = (os_ / 'index.html').read_text().replace('<link rel="stylesheet"', "<script>window.MV_SITO = '../'; // dove sta il sito, per gli sfondi presi da li'</script>\n<link rel=\"stylesheet\"", 1)
+s = re.sub(r'((?:src|href)=")((?:js/)?[\w.-]+\.(?:js|css))"', lambda m: f'{m[1]}{m[2]}?v={hashlib.sha1((sito / "os" / m[2]).read_bytes()).hexdigest()[:8]}"', s)
+(sito / 'os/index.html').write_text(s); print('Sistema', sha or '?', '-', h.count('?v='), 'file con versione')
