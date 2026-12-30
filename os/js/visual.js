@@ -114,7 +114,7 @@ vec3 Y(float x){return mix(vec3(.02,.3,.85),vec3(1.,.78,.1),smoothstep(0.,1.,x))
   /* ---------- il logo di MILIS WEB RADIO: le sue sette barre, con gli stessi tagli a 45 gradi ---------- */
   const BARRE = [[60, 96, 1716], [341, 200, 1430], [622, 430, 1230], [903, 600, 1130], [1184, 430, 1230], [1465, 200, 1430], [1746, 96, 1716]], TINTE = [[22, 118, 228], [47, 146, 244], [92, 180, 255], [255, 208, 26], [255, 176, 26], [255, 154, 28], [255, 138, 28]], SUONA = [.5, .3, .13, .03, .09, .24, .42];
   const milis = (g, W, H, d, t) => {
-    const nome = H > 330, u = Math.min(W / 3300, H / (nome ? 2950 : 2150)) * (1 + d.k * .05), cx = W / 2, cy = H * (nome ? .43 : .5), L = 205 * u, tin = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const u = Math.min(W / 3300, H / 2150) * (1 + d.k * .05), cx = W / 2, cy = H / 2, L = 205 * u, tin = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
     // luce blu a sinistra e arancione a destra, respira con i bassi
     for (const [s, c] of [[-1, TINTE[1]], [1, TINTE[6]]]) { const x = cx + s * W * .27, r = Math.max(W, H) * (.36 + d.k * .1), f = g.createRadialGradient(x, cy, 0, x, cy, r); f.addColorStop(0, tin(c, .2 + d.k * .22)); f.addColorStop(1, tin(c, 0)); g.fillStyle = f; g.fillRect(0, 0, W, H); }
     // le barre del logo continuano ai lati, sempre piu' leggere
@@ -124,7 +124,6 @@ vec3 Y(float x){return mix(vec3(.02,.3,.85),vec3(1.,.78,.1),smoothstep(0.,1.,x))
     // le sette barre: ferme formano la M, con la musica si allungano
     BARRE.forEach(([x0, a, z], i) => { const v = Math.min(1, val(d, SUONA[i]) * (1 + Math.abs(i - 3) * .16)), m = (a + z) / 2, s = .6 + v * .82, x = cx + (x0 - 1005.5) * u, top = cy + ((a - m) * s) * u, bot = cy + ((z - m) * s) * u, c = TINTE[i], k = L, f = g.createLinearGradient(0, top, 0, bot), chiaro = c.map(q => q + (255 - q) * (.1 + v * .45) | 0); f.addColorStop(0, tin(chiaro, 1)); f.addColorStop(.5, tin(c, 1)); f.addColorStop(1, tin(chiaro, 1)); g.beginPath();
       if (i < 3) { g.moveTo(x, top); g.lineTo(x + L, top + k); g.lineTo(x + L, bot - k); g.lineTo(x, bot); } else if (i > 3) { g.moveTo(x, top + k); g.lineTo(x + L, top); g.lineTo(x + L, bot); g.lineTo(x, bot - k); } else { g.moveTo(x, top); g.lineTo(x + L / 2, top + k / 2); g.lineTo(x + L, top); g.lineTo(x + L, bot); g.lineTo(x + L / 2, bot + k / 2); g.lineTo(x, bot); } g.closePath(); g.shadowColor = tin(c, .3 + v * .7); g.shadowBlur = (90 + v * 260) * u; g.fillStyle = f; g.fill(); g.shadowBlur = 0; });
-    if (nome) { const y = cy + 1290 * u; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const riga = (s, z, sp, yy, c) => { g.font = `${z * u}px Michroma, Saira, sans-serif`; if ('letterSpacing' in g) g.letterSpacing = sp * u + 'px'; g.fillStyle = c; g.fillText(s, cx + ('letterSpacing' in g ? sp * u / 2 : 0), yy); }; riga('MILIS', 225, 60, y, '#fff'); riga('WEB RADIO', 104, 44, y + 180 * u, '#ff8a1c'); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
   };
 
   MVOS.visual = { milis: ['Milis', milis], arcobaleno: ['Arcobaleno', arcobaleno], colonne: ['Colonne', colonne], onde: ['Onde', onde], anelli: ['Anelli', anelli], spazio: ['Spazio', spazio], montagne: ['Montagne', montagne] };
