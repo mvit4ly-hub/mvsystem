@@ -77,3 +77,9 @@
 .sito .cont>div:has(.ciao){width:max-content;max-width:100%}.sito .ciao{max-width:none}.sito .ciao,.sito .cont h2+p{font-size:clamp(17px,1.5cqw,23px);line-height:1.5}
 .sito .lingue b{font-weight:inherit;color:#ffd01a}.horror .sito .lingue b{color:#ff6a5e}
 .sito .cont ul:last-child{margin-bottom:0}
+
+/* la scritta System e' un equalizzatore: il testo vero resta sotto, trasparente (js/titolo.js) */
+.sys-eq{position:relative;-webkit-text-fill-color:transparent;text-shadow:none}.eq-sys{position:absolute;left:0;top:0;height:1.25em;width:auto;overflow:visible;pointer-events:none}
+.eq-vuota{fill:#17447a;stroke:#8ccaff;stroke-width:10}.eq-barre{fill:url(#eq-tinta)}#eq-tinta stop{stop-color:#1f8bff}#eq-tinta stop:nth-child(2){stop-color:#5cc0ff}#eq-tinta stop:nth-child(3){stop-color:#ffd01a}#eq-tinta stop:nth-child(4){stop-color:#ff9a1c}
+.tilt>.sys-eq{visibility:hidden}.eq-sys clipPath path{visibility:visible}.ro .eq-vuota{fill:#ff1f56;stroke:#ff1f56}.ci .eq-vuota{fill:#19e3ff;stroke:#19e3ff}.ro .eq-barre,.ci .eq-barre{display:none}
+.horror .eq-vuota{fill:#3a0709;stroke:#ff8a8a}.horror #eq-tinta stop{stop-color:#8c1219}.horror #eq-tinta stop:nth-child(2){stop-color:#d81f2a}.horror #eq-tinta stop:nth-child(3){stop-color:#ff5a4a}.horror #eq-tinta stop:nth-child(4){stop-color:#ffd0c0}
