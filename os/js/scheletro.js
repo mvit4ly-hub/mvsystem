@@ -5,7 +5,7 @@ document.currentScript.insertAdjacentHTML('beforebegin', `<main id="scrivania" a
 <div id="panorama" hidden role="dialog" aria-label="Vista dei desktop"></div>
 <div id="cartello" hidden role="status"></div>
 <div id="menu" hidden role="dialog" aria-label="Menu di MVSystem OS">
-  <label id="ricerca-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="cerca-menu" type="search" placeholder="Cerca app e servizi" aria-label="Cerca app e servizi" autocomplete="off" spellcheck="false"></label>
+  <label id="ricerca-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="cerca-menu" type="search" placeholder="Cerca app" aria-label="Cerca app" autocomplete="off" spellcheck="false"></label>
   <div id="elenco"></div>
   <div class="piede"><button id="chi-sei"><i aria-hidden="true"></i><span></span></button><button id="ordina">Riordina le icone</button></div>
 </div>
