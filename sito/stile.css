@@ -80,3 +80,5 @@
 
 /* la scritta System ha un carattere suo: Zen Dots, solo le lettere che servono */
 @font-face{font-family:"Zen Dots S";src:url(font/zen-dots-2d7863.woff2) format("woff2");font-display:block}.sys{position:relative;top:0.073em;font:400 1.1034em/0.9516 "Zen Dots S",Michroma,sans-serif;font-kerning:none;letter-spacing:-.0091em;margin-left:.03em}.sys .cursore::after{bottom:0.270em;height:0.725em}
+/* solo il contorno, dentro si vede lo sfondo */
+.sys{-webkit-text-fill-color:transparent;-webkit-text-stroke:.034em #fff;paint-order:normal}.sys .dopo,.tilt>.sys{-webkit-text-stroke-color:transparent}.ro .sys{-webkit-text-stroke-color:#ff1f56}.ci .sys{-webkit-text-stroke-color:#19e3ff}
