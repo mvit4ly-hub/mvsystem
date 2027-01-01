@@ -1,16 +1,15 @@
 // La scritta SysteM della prima pagina: le lettere sono piene di barre, come un equalizzatore.
-// Con la radio accesa seguono la musica vera, altrimenti un ritmo inventato. Le forme vengono dal carattere Michroma.
+// Con la radio accesa seguono la musica vera, altrimenti un ritmo inventato. Le forme vengono dal carattere Zen Dots (licenza OFL).
 {
-  const BARRE = false; // true: le barre colorate tornano dentro le lettere (e in stile.css .eq-vuota va scurita)
   const LETTERE = ['M52 970V827L686 828Q735 828 761 805Q787 782 787 732Q787 681 761 658Q735 636 686 636H291Q169 636 101 577Q33 518 33 403Q33 288 101 229Q169 170 291 170H911V313L310 312Q263 312 236 334Q210 355 210 403Q210 450 236 472Q263 493 310 493H705Q828 493 895 553Q963 614 963 732Q963 849 895 909Q828 970 705 970Z',
     'M1175 1213V1086H1508Q1575 1086 1575 1019V964H1234Q1136 964 1092 916Q1047 867 1047 790V396H1207V771Q1207 838 1273 838H1569V396H1735V1038Q1735 1117 1689 1165Q1644 1213 1548 1213Z',
     'M1827 970V843H2368Q2414 843 2414 791Q2414 740 2368 740H2018Q1920 740 1869 696Q1818 651 1818 567Q1818 482 1870 436Q1921 391 2018 391H2521V518H2026Q1978 518 1978 564Q1978 587 1992 600Q2005 614 2026 614H2397Q2483 614 2528 658Q2574 703 2574 788Q2574 874 2528 922Q2482 970 2397 970Z',
     'M2954 964Q2858 964 2812 916Q2767 868 2767 790V523H2603V396H2767V222H2927V396H3163V523H2927V770Q2927 838 2993 838H3194V964Z',
     'M3558 970Q3410 970 3328 897Q3245 823 3245 681Q3245 537 3328 464Q3410 391 3558 391H3834Q3931 391 3983 436Q4034 482 4034 567Q4034 740 3834 740H3417Q3440 843 3558 843H4005V970ZM3558 518Q3445 518 3418 614H3826Q3849 614 3861 600Q3874 587 3874 564Q3874 518 3826 518Z',
-    'M4140 170L4350 170L4607 426L4862 170L5073 170L5073 778L4881 970L4881 390L4607 663L4332 390L4332 970L4140 778Z'], LARGO = 5093, N = 44, PASSO = LARGO / N;
+    'M4140 964V176H4288L4653 432H4658L5024 176H5172V964H4995V396L4744 564V964H4568V564L4316 396V964Z'], LARGO = 5239, N = 44, PASSO = LARGO / N;
   const ritmo = matchMedia('(prefers-reduced-motion: reduce)'), via = c => LETTERE.map(d => `<path class="${c}" d="${d}"/>`).join('');
   MVOS.titolo = {
-    svg: `<svg class="eq-sys" viewBox="0 0 ${LARGO} 1250" aria-hidden="true"><defs><clipPath id="eq-forma">${via('eq-l')}</clipPath><linearGradient id="eq-tinta" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="980" y2="170"><stop offset="0"/><stop offset=".36"/><stop offset=".6"/><stop offset="1"/></linearGradient></defs>${via('eq-l eq-vuota')}<g clip-path="url(#eq-forma)"><path class="eq-barre"/></g></svg>`,
+    svg: `<svg class="eq-sys" viewBox="0 0 ${LARGO} 1250" aria-hidden="true"><defs><clipPath id="eq-forma">${via('eq-l')}</clipPath></defs>${via('eq-l eq-vuota')}<g clip-path="url(#eq-forma)"><path class="eq-barre"/></g></svg>`,
     // visibile(): false quando la pagina non si vede, cosi' non lavora per niente. Restituisce come fermarla
     avvia(h, visibile) {
       const box = h.querySelector('.sys-eq'), svg = box.querySelector('svg'), barre = svg.querySelector('.eq-barre'), forme = [...svg.querySelectorAll('.eq-l')], vu = h.querySelector('.segno-h .vu'), v = new Float32Array(N).fill(.2);
@@ -24,8 +23,8 @@
         }
         barre.setAttribute('d', d); salto += ((D ? D.k : colpo) - salto) * .35; vu?.setAttribute('transform', `translate(0 ${(-52 * salto).toFixed(1)})`);
       };
-      const passo = t => { id = requestAnimationFrame(passo); if (!visibile()) return; lettere(); if (!BARRE || t - prima < 32) return; prima = t; disegna(t / 1000); };
-      lettere(); if (BARRE) for (let i = 0; i < 12; i++) disegna(4 + i / 30); if (!ritmo.matches) id = requestAnimationFrame(passo); return () => cancelAnimationFrame(id);
+      const passo = t => { id = requestAnimationFrame(passo); if (!visibile()) return; lettere(); if (t - prima < 32) return; prima = t; disegna(t / 1000); };
+      lettere(); for (let i = 0; i < 12; i++) disegna(4 + i / 30); if (!ritmo.matches) id = requestAnimationFrame(passo); return () => cancelAnimationFrame(id);
     }
   };
 }
