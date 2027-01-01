@@ -78,8 +78,5 @@
 .sito .lingue b{font-weight:inherit;color:#ffd01a}.horror .sito .lingue b{color:#ff6a5e}
 .sito .cont ul:last-child{margin-bottom:0}
 
-/* la scritta System e' un equalizzatore: il testo vero resta sotto, trasparente (js/titolo.js) */
-@font-face{font-family:"Zen Dots S";src:url(font/zen-dots-system.woff2) format("woff2");font-display:block}.sys-eq{position:relative;font:400 1.1034em/0.9516 "Zen Dots S",Michroma,sans-serif;font-kerning:none;letter-spacing:-0.0091em;margin-left:.03em;-webkit-text-fill-color:transparent;text-shadow:none}.eq-sys{position:absolute;left:0;top:0;height:1.1328em;width:auto;overflow:visible;pointer-events:none}
-.eq-vuota{fill:var(--blu);stroke:#fff;stroke-width:44;stroke-linejoin:miter;paint-order:stroke}.eq-barre{fill:var(--giallo)}
-.sys-eq .cursore::after{bottom:0.197em;height:0.725em}.tilt>.sys-eq{visibility:hidden}.eq-sys clipPath path{visibility:visible}.ro .eq-vuota{fill:#ff1f56;stroke:#ff1f56}.ci .eq-vuota{fill:#19e3ff;stroke:#19e3ff}.ro .eq-barre,.ci .eq-barre{display:none}
-.horror .eq-vuota{fill:#a3121a}.horror .eq-sys{filter:drop-shadow(0 0 .2em #ff20208c)}
+/* la scritta System ha un carattere suo: Zen Dots, solo le lettere che servono */
+@font-face{font-family:"Zen Dots S";src:url(font/zen-dots-system.woff2) format("woff2");font-display:block}.sys{position:relative;top:0.073em;font:400 1.1034em/0.9516 "Zen Dots S",Michroma,sans-serif;font-kerning:none;letter-spacing:-.0091em;margin-left:.03em}.sys .cursore::after{bottom:0.270em;height:0.725em}
