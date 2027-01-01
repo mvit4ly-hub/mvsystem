@@ -79,4 +79,4 @@
 .sito .cont ul:last-child{margin-bottom:0}
 
 /* la scritta System ha un carattere suo: Zen Dots, solo le lettere che servono */
-@font-face{font-family:"Zen Dots S";src:url(font/zen-dots-system.woff2) format("woff2");font-display:block}.sys{position:relative;top:0.073em;font:400 1.1034em/0.9516 "Zen Dots S",Michroma,sans-serif;font-kerning:none;letter-spacing:-.0091em;margin-left:.03em}.sys .cursore::after{bottom:0.270em;height:0.725em}
+@font-face{font-family:"Zen Dots S";src:url(font/zen-dots-2d7863.woff2) format("woff2");font-display:block}.sys{position:relative;top:0.073em;font:400 1.1034em/0.9516 "Zen Dots S",Michroma,sans-serif;font-kerning:none;letter-spacing:-.0091em;margin-left:.03em}.sys .cursore::after{bottom:0.270em;height:0.725em}
