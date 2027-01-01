@@ -31,7 +31,7 @@
       catch { if (f.signal.aborted || chiusa) return; if (svuota) ul.replaceChildren(); avv.textContent = 'L’elenco delle radio ora non risponde. Controlla la connessione e riprova.'; altre.hidden = false; altre.textContent = 'Riprova'; return; } finally { if (f === ferma) ul.classList.remove('via'); } altre.textContent = 'Mostra altre';
     }
     const a0 = document.createElement('audio');
-    async function elencoPaesi() { try { paesi ||= (await chiedi('/json/countries?hidebroken=true')).filter(p => paese(p.iso_3166_1) && p.stationcount > 0).map(p => [p.iso_3166_1, paese(p.iso_3166_1)]).sort((x, y) => x[1].localeCompare(y[1], 'it')); if (!chiusa) sel.append(...paesi.map(([c, n]) => new Option(n, c))); } catch { /* si usa senza scegliere il paese */ } }
+    async function elencoPaesi() { try { paesi ||= (await chiedi('/json/countries?hidebroken=true')).filter(p => p.iso_3166_1 !== 'ZZ' && paese(p.iso_3166_1) && p.stationcount > 0).map(p => [p.iso_3166_1, paese(p.iso_3166_1)]).sort((x, y) => x[1].localeCompare(y[1], 'it')); if (!chiusa) sel.append(...paesi.map(([c, n]) => new Option(n, c))); } catch { /* si usa senza scegliere il paese */ } }
 
     /* ---------- ascolto ---------- */
     const scrivi = () => { b.classList.toggle('accesa', acceso); b.classList.toggle('suona', acceso && stato === 'ok'); play.setAttribute('aria-label', acceso ? 'Ferma' : 'Ascolta'); q('.mo-ora b').textContent = ora ? ora.nome : 'Scegli una radio'; q('.mo-ora span').textContent = !ora ? '' : stato === 'male' ? 'Questa radio ora non risponde. Provane un’altra.' : stato === 'clic' ? 'Premi play per ascoltare' : !acceso ? 'Ferma' : stato === 'ok' ? ['In diretta', paese(ora.paese), ora.q].filter(Boolean).join(' · ') : 'Mi collego…'; segni(); };
