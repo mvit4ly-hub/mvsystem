@@ -10,5 +10,5 @@ Object.assign(window.MV, {
   // Quante schermate ha ogni app nella pagina App: i file sono sito/img/app/nome-1.webp, nome-2.webp... Le app Android sono quelle di os/js/config.js.
   schermate: { mycasa: 5, os: 4 },
   // Ordine delle icone sulla scrivania e nel menu. Le app che non sono in elenco vanno in fondo.
-  ordine: ['chi', 'ai', 'galleria', 'progetti', 'note', 'calc', 'player', 'terminale', 'mano', 'impostazioni', 'scrivi', 'fogli', 'slide', 'pdf', 'disegno', 'telefono', 'radio']
+  ordine: ['chi', 'ai', 'galleria', 'progetti', 'note', 'calc', 'player', 'terminale', 'mano', 'impostazioni', 'scrivi', 'fogli', 'slide', 'pdf', 'disegno', 'telefono', 'radio', 'mondo']
 });
